@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防詐小偵探闖關</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf0e0; --bg2:#fbe7cf; --ink:#2b2622; --navy:#1f2f57; --muted:#6f655c;
+  --card:#fff; --radius:28px; --deco:#efc99a;
+  --green:#2fb862; --red:#e5484d; --orange:#ff8a3d; --blue:#3d84f0; --purple:#a35de8; --pink:#ef5fae;
+  --shadow:0 10px 24px rgba(160,110,60,.13),0 2px 0 rgba(160,110,60,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:500;
+  background:radial-gradient(1200px 700px at 50% -10%,#fff6ea 0%,var(--bg) 55%,var(--bg2) 100%) fixed;
+  color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100vh;padding:0 0 48px}
+
+/* 背景裝飾 */
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ===== 首頁 ===== */
+.hero{text-align:center;padding:26px 20px 8px}
+.hero .logo{width:118px;height:108px;margin:0 auto;display:block;object-fit:cover;
+  -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);
+  animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero h1{margin:8px 0 6px;font-size:40px;font-weight:900;color:var(--navy);letter-spacing:3px;
+  text-shadow:0 3px 0 rgba(31,47,87,.12),0 8px 18px rgba(31,47,87,.15)}
+.hero p{margin:0;font-weight:700;font-size:17px}
+
+.mode{position:relative;display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:18px 16px 0;padding:18px 16px 18px 20px;
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);text-align:left;overflow:hidden;transition:transform .15s}
+.mode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--c)}
+.mode:active{transform:scale(.98)}
+.mode .mi{font-size:50px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15));flex:none;width:62px;text-align:center}
+.mode .mt{flex:1;display:flex;flex-direction:column;min-width:0}
+.mode .mt b{font-size:21px;font-weight:900;color:var(--ink)}
+.mode .mt small{color:#3f3832;font-size:14.5px;line-height:1.5}
+.mode .mt small.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;color:#fff;font-weight:900;font-size:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--b) 78%,#fff) 0%,var(--b) 100%);
+  box-shadow:0 6px 14px color-mix(in srgb,var(--b) 40%,transparent),inset 0 -3px 0 rgba(0,0,0,.12)}
+.pill .tri{font-size:12px}
+.medal{position:absolute;top:8px;right:14px;font-size:13px;font-weight:700;color:var(--muted)}
+
+.upd{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+
+/* ===== 關卡上方 ===== */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+.top .back{font-size:24px;font-weight:900;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);color:var(--navy)}
+.top .tt{flex:1}
+.top .tt b{display:block;font-size:17px;font-weight:900;color:var(--navy)}
+.top .tt small{color:var(--muted);font-size:13px}
+.dots{display:flex;gap:5px;padding:2px 14px 12px}
+.dots i{flex:1;height:9px;border-radius:9px;background:#f0dcc2}
+.dots i.ok{background:var(--green)}
+.dots i.bad{background:var(--red)}
+.dots i.cur{background:var(--orange)}
+
+/* ===== LINE ===== */
+.phone{margin:6px 14px 0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#9bb6dc;border:6px solid #fff}
+.lbar{display:flex;align-items:center;justify-content:space-between;background:#2f3a4a;color:#fff;padding:10px 14px;font-size:16px}
+.lbar b{flex:1;text-align:center}
+.lbar small{display:block;font-weight:500;font-size:11px;opacity:.7}
+.chat{padding:14px 10px 18px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;align-items:flex-end;gap:7px;animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;flex:none;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.msg .bb{max-width:76%;background:#fff;padding:9px 13px;border-radius:18px;border-top-left-radius:4px;font-size:16px;word-break:break-word}
+.msg.me{justify-content:flex-end}
+.msg.me .bb{background:#8de35a;border-radius:18px;border-top-right-radius:4px}
+.sysmsg{align-self:center;background:rgba(30,40,60,.28);color:#fff;font-size:13px;padding:4px 14px;border-radius:999px;text-align:center;max-width:90%;animation:pop .3s ease-out}
+.bb .lk{color:#1a5fd1;text-decoration:underline;word-break:break-all}
+.bb.img{padding:0;overflow:hidden;width:170px}
+.bb.img .pic{height:110px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#ffe8a3,#ffc2d4)}
+.bb.img .cap{padding:6px 10px;font-size:14px}
+.typing{display:inline-flex;gap:3px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#aaa;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+
+/* ===== 故事／真實案例 ===== */
+.story{margin:6px 14px 0;background:var(--card);border-radius:var(--radius);padding:20px 20px 10px;box-shadow:var(--shadow)}
+.story .chap{font-weight:900;color:var(--orange);font-size:15px;margin-bottom:6px}
+.story p{margin:0 0 12px;animation:pop .4s ease-out both}
+.story .who{font-size:52px;text-align:center;margin-bottom:4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
+.dia{background:#f6f0ff;border-radius:18px;padding:12px;margin:4px 0 12px}
+.dia .node{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:8px 12px}
+.dia .node span{font-size:28px}
+.dia .node small{display:block;color:var(--muted);font-size:13px}
+.dia .arr{text-align:center;color:var(--purple);font-size:16px;line-height:1.4}
+.story .src{font-size:13px;color:var(--purple);margin-top:-4px}
+
+/* ===== 簡訊／Email ===== */
+.sms{margin:6px 14px 0;background:#f2f2f7;border-radius:28px;padding:16px;box-shadow:var(--shadow);border:6px solid #fff}
+.sms .from{text-align:center;font-size:13px;color:#555}
+.sms .from b{display:block;font-size:17px;color:#111}
+.sms .time{text-align:center;font-size:12px;color:#888;margin:8px 0}
+.sms .bub{background:#e5e5ea;border-radius:18px;padding:10px 14px;max-width:88%;font-size:16px;word-break:break-word}
+.sms .lk{color:#1a5fd1;text-decoration:underline;word-break:break-all}
+.mail{margin:6px 14px 0;background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.mail .mh{padding:14px 16px;border-bottom:1px solid #eee}
+.mail .subj{font-weight:900;font-size:18px;margin-bottom:8px}
+.mail .snd{display:flex;gap:10px;align-items:center}
+.mail .snd .av{width:38px;height:38px;border-radius:50%;background:#e1e8ff;display:grid;place-items:center;font-size:18px}
+.mail .snd small{display:block;color:#666;font-size:13px;word-break:break-all}
+.mail .mb{padding:14px 16px;font-size:16px}
+.mail .mb p{margin:0 0 8px}
+.mail .btn{display:inline-block;background:#d93636;color:#fff;padding:9px 18px;border-radius:8px;font-weight:700;margin-top:4px}
+.mail .att{margin-top:10px;display:inline-flex;gap:8px;align-items:center;border:1px solid #ddd;border-radius:10px;padding:8px 12px;font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:#fff3c4;color:#8a6100;padding:3px 12px;border-radius:999px;margin:0 14px 8px}
+.note{margin:10px 14px 0;font-size:14px;color:var(--muted);text-align:center}
+
+/* ===== 題目 ===== */
+.q{margin:20px 16px 12px;font-weight:900;font-size:20px;color:var(--navy);animation:pop .35s ease-out}
+.opts{display:flex;flex-direction:column;gap:12px;padding:0 16px}
+.opt{background:#fff;border:3px solid transparent;border-radius:22px;padding:14px 16px;text-align:left;font-size:17px;font-weight:700;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .12s;animation:pop .35s ease-out both}
+.opt:active{transform:scale(.98)}
+.opt .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fdeed8;color:var(--orange);font-weight:900;font-size:15px;margin-right:10px}
+.opt.right{border-color:var(--green);background:#eafaf0}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fdeeee}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+
+/* ===== 回饋 ===== */
+.fb{margin:18px 16px 0;border-radius:var(--radius);padding:18px 20px;animation:pop .35s ease-out;box-shadow:var(--shadow)}
+.fb.good{background:#eafaf0;border:3px solid #b8e9cb}
+.fb.bad{background:#fff0f0;border:3px solid #f7c6c6}
+.fb .big{font-size:24px;font-weight:900;margin-bottom:6px}
+.fb p{margin:0 0 10px}
+.fb .flags{background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.fb .flags b{font-size:14px;color:var(--red)}
+.fb .flags ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+.go{display:block;width:100%;padding:14px;border-radius:999px;color:#fff;font-weight:900;font-size:18px;
+  background:linear-gradient(180deg,#ffa766,var(--orange));box-shadow:0 8px 16px rgba(255,138,61,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+.go:active{transform:translateY(2px)}
+.go.alt{background:#fff;color:var(--navy);box-shadow:var(--shadow);margin-top:14px}
+
+/* ===== 結果 ===== */
+.res{text-align:center;padding:40px 20px 0}
+.res .em{font-size:84px;line-height:1;animation:bob 2s ease-in-out infinite}
+.res .bear{width:140px;height:128px;object-fit:cover;display:block;margin:0 auto;
+  -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);animation:bob 2s ease-in-out infinite}
+.res h2{font-size:30px;font-weight:900;color:var(--navy);margin:14px 0 6px}
+.res .sc{font-size:48px;font-weight:900;color:var(--orange)}
+.res .wl{text-align:left;background:#fff;border-radius:var(--radius);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.res .wl ul{margin:6px 0 0;padding-left:20px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (min-width:700px){ .hero h1{font-size:46px} .mode{padding:22px 20px 22px 24px} }
+</style>
+</head>
+<body>
+<!-- 背景裝飾：放大鏡、星星、問號、圓點 -->
+<div class="deco" aria-hidden="true">
+<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#efc99a" stroke-width="7" stroke-linecap="round">
+  <defs>
+    <g id="mag"><circle cx="0" cy="0" r="22"/><line x1="16" y1="16" x2="38" y2="38" stroke-width="10"/></g>
+    <path id="star" d="M0-16 4.7-5.2 16-4.9 7.2 2.4 10 13.5 0 7.2-10 13.5-7.2 2.4-16-4.9-4.7-5.2Z" fill="#f6cf6e" stroke="none"/>
+  </defs>
+  <use href="#mag" x="150" y="230" opacity=".7"/>
+  <use href="#mag" x="120" y="770" opacity=".6"/>
+  <use href="#mag" x="830" y="460" opacity=".6"/>
+  <text x="90" y="470" font-size="80" font-weight="900" fill="#efc99a" stroke="none" font-family="sans-serif" opacity=".7">?</text>
+  <text x="870" y="260" font-size="70" font-weight="900" fill="#efc99a" stroke="none" font-family="sans-serif" opacity=".6">?</text>
+  <text x="890" y="740" font-size="80" font-weight="900" fill="#efc99a" stroke="none" font-family="sans-serif" opacity=".6">?</text>
+  <use href="#star" x="190" y="215" opacity=".9"/>
+  <use href="#star" x="200" y="520"/>
+  <use href="#star" x="830" y="300"/>
+  <use href="#star" x="850" y="650"/>
+  <use href="#star" x="860" y="800" opacity=".8"/>
+  <use href="#star" x="195" y="660" opacity=".8"/>
+  <g fill="#f1d3ad" stroke="none">
+    <circle cx="130" cy="350" r="7"/><circle cx="165" cy="400" r="6"/><circle cx="210" cy="430" r="5"/>
+    <circle cx="810" cy="360" r="7"/><circle cx="860" cy="365" r="6"/><circle cx="900" cy="480" r="7"/>
+    <circle cx="105" cy="720" r="6"/><circle cx="150" cy="710" r="5"/><circle cx="830" cy="830" r="6"/><circle cx="175" cy="870" r="7"/>
+  </g>
+  <rect x="100" y="590" width="80" height="80" rx="6" transform="rotate(-25 140 630)" stroke-width="3" opacity=".6"/>
+  <rect x="845" y="560" width="60" height="60" rx="6" transform="rotate(15 875 590)" stroke-width="3" opacity=".6"/>
+  <path d="M860 870c-14-14-30 0-18 16l18 18 18-18c12-16-4-30-18-16z" fill="#f1d3ad" stroke="none"/>
+</svg>
+</div>
+
+<div id="app"></div>
+<script>window.QUIZ = { data:{}, add(key, levels){ this.data[key] = levels; } };</script>
+<!-- ================= 題目區：所有題目都在下面這個 script 裡 ================= -->
+<script>
+/* =========================================================
+   防詐小偵探：題目檔（所有題目都在這個檔案）
+
+   怎麼新增題目：
+   1. LINE 聊天室：在下面「LINE 題組」區複製一組 QUIZ.add("line/xxx", [...])，
+      每組 10 關，再到 line 清單加一行 {id:"xxx", name:"題組名稱"}
+   2. 真實案例：複製一組 QUIZ.add("news/xxx", [...])，再到 news 清單加一行
+   3. 小安的故事：複製一集 QUIZ.add("story/epX", [...])，再到 story 清單加一行
+   4. 假簡訊偵探：直接改 QUIZ.add("sms"...)
+   改完把 updated 的日期也改一下
+   ========================================================= */
+window.QUIZ_MANIFEST = {
+  updated: "2026-11-27",
+
+  modes: [
+    {key:"line",  name:"LINE 聊天室", icon:"💬", color:"#2fb862", btn:"#ff8a3d", desc:"陌生人傳訊息來了！你會怎麼回？"},
+    {key:"story", name:"小安的故事",  icon:"📖", color:"#ff8a3d", btn:"#3d84f0", desc:"跟著小安一起闖過網路陷阱"},
+    {key:"sms",   name:"假簡訊偵探",  icon:"🔍", color:"#3d84f0", btn:"#2fb862", desc:"一步一步拆穿假簡訊和假 Email"},
+    {key:"news",  name:"真實案例",    icon:"📰", color:"#a35de8", btn:"#ef5fae", desc:"改編自真實新聞的詐騙故事"}
+  ],
+
+  /* LINE 聊天室：每次隨機抽一組（不會連續抽到同一組） */
+  line: [
+    {id:"delivery", name:"假交貨便"},
+    {id:"skin",     name:"免費造型"},
+    {id:"dad",      name:"冒充爸爸"},
+    {id:"guess",    name:"猜猜我是誰"},
+    {id:"vote",     name:"幫我投票"},
+    {id:"invest",   name:"穩賺不賠"},
+    {id:"gems",     name:"遊戲寶物"},
+    {id:"prize",    name:"假中獎"},
+    {id:"fakepolice", name:"假檢警"}
+  ],
+
+  /* 真實案例：先選案例，每個案例各自闖關 */
+  news: [
+    {id:"jie",        icon:"🎮", name:"遊戲裝備三方詐騙", desc:"錢到了就安心？小心變成洗錢被告"},
+    {id:"love",       icon:"💔", name:"大學生網戀詐騙",   desc:"寂寞時遇到的「他」，最後開口借錢"},
+    {id:"delivery",   icon:"📦", name:"假交貨便",         desc:"一張付款碼照片，10 秒被扣 25,000 元"},
+    {id:"fakepolice", icon:"👮", name:"假檢警",           desc:"被「警察」視訊控制兩週的歌手姊姊"},
+    {id:"coin",       icon:"🪙", name:"假幣商・真洗錢",   desc:"以為只是幫忙買幣，換來 30 萬律師費"}
+  ],
+
+  /* 小安的故事：先選集數，每集各自闖關 */
+  story: [
+    {id:"ep1", icon:"📱", name:"第 1 集：新平板與星星",   desc:"網路上的「好朋友」、愛情詐騙和驗證碼"},
+    {id:"ep2", icon:"💸", name:"第 2 集：阿韋叔叔的快錢", desc:"幫忙收錢、轉錢，真的不違法嗎？（改編自真實新聞）"}
+  ]
+};
+
+/* ######################## 小安的故事 ######################## */
+/* 小安的故事（10 章） */
+QUIZ.add("story/ep1", [
+  {
+    chapter: "第 1 章　新平板的約定",
+    who: "📱",
+    title: "下載遊戲",
+    scenes: ["小安今年三年級，生日那天收到一台新平板，開心得跳起來！","爸爸說：「我們來約定幾件事，平板才能用得安全又開心。」","晚上，小安看到一則廣告：「免費下載超好玩遊戲，點這裡！」"],
+    q: "小安想玩新遊戲，應該怎麼做？",
+    opts: [["點廣告直接下載，反正免費",0],["先問爸媽，從官方 App 商店下載",1],["請同學把安裝檔傳過來",0]],
+    lesson: "廣告和來路不明的檔案可能藏著病毒或詐騙。下載前先問爸媽，從官方 App 商店下載最安全。"
+  },
+
+  {
+    chapter: "第 2 章　陌生的好友邀請",
+    who: "🐱",
+    title: "加好友",
+    scenes: ["小安在遊戲裡玩得正開心，突然跳出一個好友邀請。","名字叫「星星🌟」，頭像是一隻可愛的小貓。","訊息寫著：「嗨～我也是三年級，我們當朋友好不好？」"],
+    q: "小安不認識星星，該怎麼做？",
+    opts: [["頭像好可愛，應該是好人，按接受",0],["先不要接受，問爸媽",1],["接受之後，馬上告訴他自己讀哪間學校",0]],
+    lesson: "網路上的頭像、年紀、名字都可以假裝。不認識的人加好友，先問爸媽。"
+  },
+
+  {
+    chapter: "第 3 章　只有我懂你",
+    who: "🌟",
+    title: "只有我懂你",
+    scenes: ["可是小安沒有問爸媽，就接受了星星的邀請。","星星每天都陪小安聊天，很會稱讚人，小安覺得好開心。","有一天小安被媽媽唸了幾句，星星說：「你爸媽都不懂你，只有我最懂你。以後有事跟我說就好。」"],
+    q: "星星這樣說，小安應該怎麼想？",
+    opts: [["星星說得對，以後只跟星星說",0],["想讓我和家人疏遠的人，要特別小心",1],["去跟爸媽吵架，證明星星是對的",0]],
+    lesson: "壞人常常先對你很好，再讓你覺得「只有他懂你」，這樣你有事就不會跟家人說。真正的朋友會希望你和家人好好的。",
+    flags: ["一直對你很好、稱讚你","說「只有我懂你」","叫你有事別跟家人說"]
+  },
+
+  {
+    chapter: "第 4 章　證明友情",
+    who: "🎁",
+    title: "送點數",
+    scenes: ["過了幾天，星星說：「我生日快到了，如果你真的把我當好朋友，就送我 500 元的遊戲點數吧！」","「這是我們的秘密，不要跟別人說喔。」"],
+    q: "小安應該怎麼做？",
+    opts: [["好朋友生日，偷偷買點數送他",0],["拒絕，並告訴爸媽星星要點數、還要我保密",1],["先問星星住哪裡，再決定",0]],
+    lesson: "真朋友不會要你「用錢證明友情」，更不會要你保密。有人叫你不要告訴大人，就一定要告訴大人！",
+    flags: ["要你證明友情","要錢或點數","要你保密"]
+  },
+
+  {
+    chapter: "第 5 章　學校裡的小傑",
+    who: "🏫",
+    title: "不借就絕交",
+    scenes: ["在學校，同學小傑對小安說：「借我 100 元。」","「不借的話，我就不跟你好了，也叫大家都不要理你！」"],
+    q: "小安遇到這種狀況，怎麼辦？",
+    opts: [["怕沒朋友，只好借他",0],["拒絕他，並告訴老師或爸媽",1],["回家偷拿爸媽的錢給他",0]],
+    lesson: "用「不跟你好」來威脅你，這不是友情。不管在網路上還是學校裡，被威脅都要告訴老師或爸媽。"
+  },
+
+  {
+    chapter: "第 6 章　星星生氣了",
+    who: "😡",
+    title: "被威脅",
+    scenes: ["小安跟星星說：「對不起，我不能送你點數。」","星星突然變得好兇：「你不送就是不把我當朋友！我要把我們的聊天內容貼出去，讓全班笑你！」","小安好害怕，心跳得好快。"],
+    q: "小安最好的做法是？",
+    opts: [["趕快買點數，求他不要貼",0],["把對話截圖，告訴爸媽，再封鎖他",1],["刪掉所有聊天紀錄，假裝沒發生",0]],
+    lesson: "被威脅時，給了一次，壞人就會要第二次。把對話截圖留證據、告訴爸媽，再封鎖。聊天紀錄不要刪，那是證據。"
+  },
+
+  {
+    chapter: "第 7 章　跟媽媽說",
+    who: "🤗",
+    title: "勇敢說出來",
+    scenes: ["小安鼓起勇氣告訴媽媽，一邊說一邊哭。","媽媽沒有罵小安，反而抱抱她：「謝謝你告訴我，你做得很好。」","媽媽幫小安檢舉並封鎖了星星。"],
+    q: "為什麼遇到怪怪的事，要馬上告訴爸媽？",
+    opts: [["因為晚點說會被罵得更兇",0],["越早說，大人越能幫忙，而且被騙不是你的錯",1],["其實不用說，自己處理就好",0]],
+    lesson: "遇到怪事馬上說，大人才能及早保護你。差點被騙或被騙都不是你的錯，錯的是壞人。"
+  },
+
+  {
+    chapter: "第 8 章　表姊的網路男友",
+    who: "💔",
+    title: "愛情詐騙",
+    scenes: ["週末，小安去讀高中的表姊小芸家玩。表姊說她交了一個網路男友，是國外的工程師，又帥又溫柔。","「我們才聊兩個禮拜，他就說很愛我。可是他的鏡頭一直壞掉，所以都沒視訊過。」","「他說想來台灣看我，但他的錢被凍結了，要我先幫他出機票錢。」"],
+    q: "這件事有哪裡不對勁？",
+    opts: [["沒有不對勁，他是真的愛表姊",0],["才認識不久就說愛、不肯視訊、還跟你要錢，都是警訊",1],["只要機票錢不貴，就可以幫",0]],
+    lesson: "這是很常見的「愛情詐騙」：很快說愛你、永遠不能視訊或見面、最後一定會跟你要錢。喜歡一個人的時候更要冷靜，一談到錢就要小心！",
+    flags: ["很快就說愛你","不能視訊、不能見面","說自己在國外","有各種理由跟你要錢"]
+  },
+
+  {
+    chapter: "第 9 章　只要幾個數字",
+    who: "🔑",
+    title: "驗證碼",
+    scenes: ["表姊說：「他又說不用給錢了。」","「只要我把手機收到的簡訊驗證碼念給他，他就能用他的帳戶買機票。」"],
+    q: "表姊可以把驗證碼給他嗎？",
+    opts: [["可以，只是幾個數字而已",0],["絕對不行，驗證碼就像家裡的鑰匙",1],["只給前三個數字就好",0]],
+    lesson: "驗證碼可以讓別人登入你的帳號，甚至用你的名義付錢、借錢。任何人跟你要驗證碼都不能給，自稱客服的也一樣。"
+  },
+
+  {
+    chapter: "第 10 章　防詐小老師",
+    who: "🦸",
+    title: "三句口訣",
+    scenes: ["小安把學到的事告訴表姊。表姊冷靜下來，和阿姨一起打了 165 反詐騙專線，才發現那個「男友」是詐騙集團假扮的！","隔天上學，同學說：「有人傳連結，說點進去就送免費造型耶！」大家都想點。"],
+    q: "小安要教同學記住哪三句話？",
+    opts: [["快點、快給、快搶",0],["不給、不點、先問爸媽",1],["先點再說、不要問、自己處理",0]],
+    lesson: "不給：密碼、驗證碼、錢、照片、地址都不給。不點：不明連結不點。先問爸媽：覺得怪怪的就先問。你也可以當家裡的防詐小老師！"
+  }
+]);
+
+/* ######################## 假簡訊偵探 ######################## */
+/* 假簡訊偵探（10 步驟） */
+QUIZ.add("sms", [
+  {
+    title: "停下來",
+    tag: "步驟 1：先停下來",
+    card: {"type":"sms","from":"0978-112-334","time":"今天 下午 3:21","text":"【快遞通】您的包裹因地址不完整無法配送，請於今日內點擊連結更新資料：[[https://kuaiditong-tw.top/update]]"},
+    q: "收到這種簡訊，第一步要做什麼？",
+    opts: [["馬上點連結，怕包裹不見",0],["先停下來，不要點，慢慢檢查",1],["直接回簡訊問他是誰",0]],
+    lesson: "詐騙最喜歡讓你「急」。收到要你點連結、要付錢的訊息，第一步永遠是：停下來，先不要點。回簡訊也會讓壞人知道這個號碼有人在用。"
+  },
+
+  {
+    title: "看寄件號碼",
+    tag: "步驟 2：看是誰寄的",
+    card: {"type":"sms","from":"0978-112-334","time":"今天 下午 3:21","text":"【快遞通】您的包裹因地址不完整無法配送，請於今日內點擊連結更新資料：[[https://kuaiditong-tw.top/update]]"},
+    q: "看看最上面的寄件號碼，哪裡可疑？",
+    opts: [["號碼很正常，沒問題",0],["是一般人的手機號碼，正式的公司很少用私人手機號碼發通知",1],["號碼有 10 個數字，所以是真的",0]],
+    lesson: "正式的公司或機關，通常用固定的專用號碼發通知。用 09 開頭的一般手機號碼，卻自稱是公司，就要提高警覺。"
+  },
+
+  {
+    title: "看網址",
+    tag: "步驟 3：檢查連結網址",
+    card: {"type":"sms","from":"0978-112-334","time":"今天 下午 3:21","text":"【快遞通】您的包裹因地址不完整無法配送，請於今日內點擊連結更新資料：[[https://kuaiditong-tw.top/update]]"},
+    q: "仔細看連結網址，哪裡怪怪的？",
+    opts: [["網址最後是「.top」，名字還加了「-tw」，不像正式網站",1],["網址是英文的，所以安全",0],["網址越長越可靠",0]],
+    lesson: "假網站常用奇怪的結尾（.top、.xyz、.cc），或在名字加上「-tw」「-service」假裝成真的。看不懂網址時，就把它當作可疑的。"
+  },
+
+  {
+    title: "太好康又很急",
+    tag: "步驟 4：注意「催你」的字",
+    card: {"type":"sms","from":"0965-778-201","time":"今天 晚上 8:05","text":"【遊戲樂園】恭喜！您獲得限量鑽石 1000 顆🎉 僅限今天，午夜 12 點自動作廢，立即領取：[[https://gift-diamond.xyz]]"},
+    q: "這則簡訊用了什麼詐騙招數？",
+    opts: [["送你好東西又一直催你，讓你來不及想",1],["它很有禮貌，所以是真的",0],["有表情符號，代表是官方發的",0]],
+    lesson: "「限時」「僅限今天」「立即」都是在逼你不要想。天下沒有白吃的午餐，越好康越要小心。",
+    flags: ["恭喜你、送你東西","限時、今天就過期","要你立刻點連結"]
+  },
+
+  {
+    title: "政府簡訊",
+    tag: "步驟 5：自稱政府？看號碼",
+    card: {"type":"sms","from":"0911-235-468","time":"今天 上午 10:12","text":"【監理站】您的交通罰單已逾期，今日未繳費將吊扣駕照，請立即點擊繳費：[[https://mvdis-pay.cc]]"},
+    q: "爸爸收到這則簡訊，要怎麼判斷是不是真的政府簡訊？",
+    opts: [["政府機關的簡訊會用「111」專屬號碼，這則不是",1],["有寫【監理站】就是真的",0],["「吊扣駕照」很嚴重，先繳再說",0]],
+    lesson: "台灣的政府機關發簡訊，會用「111」這個專屬號碼。用一般手機號碼、又自稱政府的簡訊，很可能是假的。看到了可以提醒爸媽喔！"
+  },
+
+  {
+    title: "看寄件地址",
+    tag: "步驟 6：Email 要看真正的地址",
+    card: {"type":"email","name":"遊戲客服中心","addr":"service@gamee-support-center.xyz","subject":"⚠️ 您的遊戲帳號即將被刪除","body":["親愛的玩家您好：","系統偵測到您的帳號有異常登入，24 小時內未驗證將永久刪除。","請點擊下方按鈕驗證您的帳號。"],"button":"立即驗證帳號"},
+    q: "收到 Email，第一個要檢查哪裡？",
+    opts: [["寄件人名稱寫「客服中心」就安心了",0],["看名稱下面真正的寄件地址，這個地址很奇怪",1],["看信裡有沒有表情符號",0]],
+    lesson: "寄件人的「名稱」誰都可以亂取，要看小字的真正地址，特別是 @ 後面那段。這封信的地址結尾是「.xyz」，還把 game 拼成 gamee，不是官方。"
+  },
+
+  {
+    title: "要密碼",
+    tag: "步驟 7：誰在跟你要什麼？",
+    card: {"type":"email","name":"遊戲客服中心","addr":"service@gamee-support-center.xyz","subject":"帳號驗證通知","body":["為了保護您的帳號，請直接回覆以下資料完成驗證：","1. 遊戲帳號","2. 密碼","3. 手機收到的驗證碼"]},
+    q: "真正的客服會跟你要密碼和驗證碼嗎？",
+    opts: [["會，客服要有密碼才能幫你",0],["不會！真正的客服絕對不會要密碼和驗證碼",1],["用 Email 給就沒關係",0]],
+    lesson: "密碼和驗證碼只有你自己能知道，連真正的客服都不會問。只要有人要，就是詐騙。"
+  },
+
+  {
+    title: "可疑附件",
+    tag: "步驟 8：附件不要亂開",
+    card: {"type":"email","name":"幸運抽獎活動","addr":"lucky@prize-winner.net","subject":"🎁 恭喜你抽中平板電腦！","body":["你是今天的幸運得主！","請下載附件，填寫領獎資料。"],"attach":"領獎資料.exe"},
+    q: "這個附件可以打開嗎？",
+    opts: [["可以，打開才能領獎",0],["不要打開！陌生人寄來的附件可能是病毒",1],["先轉寄給同學看看",0]],
+    lesson: "沒參加過的抽獎卻說你中獎，一定有問題。陌生的附件（特別是 .exe、.zip）可能是病毒，會偷走電腦或手機裡的資料。"
+  },
+
+  {
+    title: "假冒網址",
+    tag: "步驟 9：一個字一個字比對",
+    card: {"type":"email","name":"快樂銀行","addr":"notice@happybamk.com","subject":"帳戶安全通知","body":["您的帳戶需要更新資料，請立即登入：","[[www.happybamk.com/login]]"]},
+    q: "快樂銀行真正的網址是 happybank.com，這封信的網址哪裡不一樣？",
+    opts: [["完全一樣，沒問題",0],["把「bank」偷偷改成「bamk」，是假冒的",1],["多了 login，所以比較安全",0]],
+    lesson: "壞人會把網址偷偷改一個字母，像 n 換成 m、o 換成 0、l 換成 1，讓你看不出來。要一個字一個字仔細比對。"
+  },
+
+  {
+    title: "確認真假",
+    tag: "步驟 10：用自己找的管道確認",
+    card: {"type":"sms","from":"0933-456-789","time":"今天 下午 5:40","text":"【快遞通】您有一筆運費未付，請撥打客服專線 02-2345-6789 或點擊 [[https://kuaiditong-pay.top]] 付款"},
+    q: "最後一步：想知道這是不是真的，最安全的做法是？",
+    opts: [["打簡訊裡的電話問清楚",0],["自己打開官方 App 或官網查，或問爸媽、打 165，不用簡訊給的連結和電話",1],["點連結看一下，不輸入資料就好",0]],
+    lesson: "簡訊裡的電話和連結都可能是壞人的。要確認，就用「自己找到的」官方管道，或問爸媽、打 165 反詐騙專線。"
+  }
+]);
+
+/* ######################## LINE 題組：假交貨便 ######################## */
+/* LINE 情境：假交貨便（10 關） */
+QUIZ.add("line/delivery", [
+  {
+    name: "買家 小陳",
+    sub: "二手社團的陌生買家",
+    av: "🛒",
+    title: "陌生買家",
+    msgs: [{"sys":"小林哥哥在網路社團貼文，要賣二手平板"},"哈囉，平板還有嗎？我很有誠意買！",{"me":"還在喔，你匯款後我幫你寄出～"},"我之前先匯款被騙過😢 現在都只用超商「交貨便」安全交易","你加一下交貨便的官方 LINE，開通賣場就可以囉👇",{"link":"【交貨便官方客服】點我加入好友"}],
+    q: "買家傳來「官方 LINE」連結，哥哥該怎麼做？",
+    opts: [["點連結加好友，有寫「官方」應該沒問題",0],["不加！陌生人給的「官方」連結不能信，要自己去官方網站查",1],["先加好友看看，不對再刪掉",0]],
+    lesson: "真正的官方帳號，要自己從官方網站或 App 找。陌生人指定你加某個帳號，就是第一個警訊。",
+    flags: ["買家指定你用某個帳號交易","陌生人給的「官方」連結","說自己被騙過，讓你同情他"]
+  },
+
+  {
+    name: "交貨便客服",
+    sub: "官方帳號・好友 213 人",
+    av: "📦",
+    title: "官方帳號只有 213 人",
+    msgs: [{"sys":"哥哥還是點了連結"},{"sys":"帳號資訊：交貨便客服・好友 213 人"},"您好～歡迎使用交貨便安全交易服務😊"],
+    q: "一家全台灣都在用的服務，官方帳號只有 213 個好友，這代表什麼？",
+    opts: [["可能是新帳號，沒關係",0],["很可疑！真正的官方帳號好友應該非常多，這可能是假帳號",1],["好友少代表比較不會被詐騙",0]],
+    lesson: "大公司的官方帳號通常有幾十萬、幾百萬人加好友。人數少得奇怪，很可能是假冒的。哥哥當時心裡也覺得「咦？」，可是他說服自己沒關係，這就是陷阱。"
+  },
+
+  {
+    name: "交貨便客服",
+    sub: "官方帳號・好友 213 人",
+    av: "📦",
+    title: "錢已經匯了？",
+    msgs: ["買家已將 12,000 元匯入安全託管帳戶✅",{"img":"🧾","cap":"付款成功截圖"},"但系統偵測到您的銀行帳戶尚未開通「個資安全認證」，暫時無法撥款給您"],
+    q: "客服說買家的錢已經匯了，還傳了截圖，哥哥該怎麼確認？",
+    opts: [["有截圖就是真的",0],["自己打開銀行 App 查，不相信聊天裡的截圖和說法",1],["請客服再傳一張更清楚的截圖",0]],
+    lesson: "截圖可以用電腦做假的。錢有沒有進來，只能自己打開銀行 App 查。還沒收到錢，卻說「要先開通什麼才能撥款」，一定是詐騙。",
+    flags: ["只給你看截圖","說要「開通認證」才能收錢"]
+  },
+
+  {
+    name: "交貨便客服",
+    sub: "官方帳號・好友 213 人",
+    av: "📦",
+    title: "轉接銀行專員",
+    msgs: ["為了保障您的權益，將為您轉接「合作銀行專員」協助開通","請保持手機暢通📱",{"sys":"📞 一分鐘後，手機響了：「我是銀行客服專員……」"}],
+    q: "銀行專員突然打電話來，哥哥該怎麼做？",
+    opts: [["接起來，照專員說的做",0],["掛掉，自己查銀行官方電話打過去問",1],["請專員先報上名字和編號",0]],
+    lesson: "銀行不會由「交易平台客服」轉接打給你。來電顯示和名字都可以造假，問編號也沒用。要確認，就掛掉，自己查銀行官方電話打過去。"
+  },
+
+  {
+    name: "銀行專員（通話中）",
+    sub: "📞 語音通話",
+    av: "☎️",
+    title: "要你打開網銀",
+    msgs: ["林先生您好，因為您的帳戶沒有簽署「三大保證協議」","這筆錢卡在我們的「清算中心」","請您現在打開網路銀行 APP，我一步一步帶您操作解除凍結"],
+    q: "只是要「收錢」，專員卻要哥哥打開網銀跟著操作，該怎麼做？",
+    opts: [["跟著操作，才能拿到錢",0],["馬上掛斷！收錢不用操作任何東西，這一定是詐騙",1],["只看不按就好",0]],
+    lesson: "收錢不用你做任何事。只要有人叫你「打開 APP 跟著我操作」，就是詐騙。「三大保證協議」「清算中心」這些聽不懂的名詞，是用來嚇你、讓你覺得很正式。",
+    flags: ["收錢卻要你操作","聽不懂的專業名詞"]
+  },
+
+  {
+    name: "銀行專員（通話中）",
+    sub: "📞 語音通話",
+    av: "☎️",
+    title: "奇怪的口音",
+    msgs: [{"me":"可是你的口音……你真的是銀行客服嗎？"},"是的，我們是 24 小時外包的跨國客服中心","林先生請您放心，我們絕對不會動到您的資金"],
+    q: "哥哥覺得怪怪的，對方馬上有一套解釋，該怎麼想？",
+    opts: [["他解釋得很合理，應該是真的",0],["只要心裡覺得怪，就停下來；他說「請放心」更要小心",1],["再多問幾題，答得出來就相信",0]],
+    lesson: "詐騙集團對每個問題都準備好了答案。「請放心」「絕對不會」說得越肯定，越要懷疑。覺得怪怪的，就是掛斷的時候。"
+  },
+
+  {
+    name: "銀行專員（通話中）",
+    sub: "📞 語音通話",
+    av: "☎️",
+    title: "轉帳失敗所以安全？",
+    msgs: ["為了證明系統安全，請在轉帳帳號輸入您的「身分證字號＋000」，金額輸入 1 元",{"me":"畫面說「轉帳失敗：帳號格式錯誤」"},"您看，錢根本轉不出去，很安全吧？😊"],
+    q: "專員為什麼故意讓哥哥看到「轉帳失敗」？",
+    opts: [["他真的想證明很安全",0],["先讓哥哥放心、相信他，下一步才真正下手",1],["銀行系統需要測試",0]],
+    lesson: "這叫「先建立信任」。壞人會先做一件看起來沒事的事，讓你放下戒心，接下來才是真正的陷阱。"
+  },
+
+  {
+    name: "交貨便客服",
+    sub: "官方帳號・好友 213 人",
+    av: "📦",
+    title: "一張付款碼",
+    msgs: [{"sys":"專員說：「請把付款碼傳到剛剛的 LINE 客服」"},"請打開您的行動支付，把「付款碼」截圖或翻拍傳過來，核對身分後立刻撥款！","條碼有時效，請在 1 分鐘內傳過來喔⏰"],
+    q: "客服要哥哥傳「付款碼」，該怎麼做？",
+    opts: [["快傳！反正沒給密碼，只是一張圖",0],["絕對不傳！付款碼就像現金，別人一掃就能付錢",1],["只傳一半的條碼比較安全",0]],
+    lesson: "付款碼是「拿來付錢」的，誰拿到都能去店裡刷掉你的錢，而且不用密碼。「1 分鐘內」是不讓你有時間想。故事裡的哥哥傳了之後，10 秒就被扣了 25,000 元。",
+    flags: ["要你截圖付款碼","限時 1 分鐘"]
+  },
+
+  {
+    name: "銀行專員（通話中）",
+    sub: "📞 語音通話",
+    av: "☎️",
+    title: "連環套",
+    msgs: [{"sys":"🔔 扣款通知：-20,000 元　🔔 扣款通知：-5,000 元"},{"me":"為什麼我的錢被扣了？！不是只是驗證嗎！"},"您先別激動！這是帳戶連動異常，觸發保護機制暫時扣款","您現在馬上打開名下「其他銀行的 APP」，不然其他存款也會被扣光！⚠️"],
+    q: "錢已經被扣了，對方叫哥哥打開其他銀行 APP，該怎麼做？",
+    opts: [["趕快照做，保住其他的錢",0],["立刻掛斷、停止所有操作",1],["繼續跟他吵，叫他把錢還來",0]],
+    lesson: "壞人會趁你慌張時再騙一次，把其他帳戶的錢也騙走，這叫「連環套」。越慌越要停：立刻掛斷，什麼都不要再按。",
+    flags: ["嚇你「其他錢也會不見」","要你打開更多 APP","一直催你"]
+  },
+
+  {
+    name: "姊姊",
+    sub: "家人",
+    av: "👧",
+    title: "掛斷之後",
+    msgs: [{"sys":"姊姊經過門口，聽到哥哥講電話"},"你被詐騙了啦！馬上掛掉！",{"me":"我掛了……可是錢已經不見了😭"},"別慌，我們現在一起處理"],
+    q: "掛斷電話之後，最該做的是什麼？",
+    opts: [["覺得丟臉，不要告訴任何人",0],["打 165、聯絡銀行停用帳戶和行動支付，保留對話記錄去報案",1],["回 LINE 罵客服",0]],
+    lesson: "被騙了不丟臉。馬上打 165 反詐騙專線、聯絡銀行停用帳戶和行動支付，對話記錄不要刪，拿去報案。這次是姊姊一句話救了哥哥，所以覺得怪怪的，一定要馬上告訴家人！"
+  }
+]);
+
+/* ######################## LINE 題組：免費造型 ######################## */
+/* LINE 情境：免費造型（10 關） */
+QUIZ.add("line/skin", [
+  {
+    name: "閃電俠⚡",
+    sub: "遊戲裡的陌生玩家",
+    av: "⚡",
+    title: "自稱官方",
+    msgs: [{"sys":"小安在玩遊戲，收到一則私訊"},"嗨！我是遊戲官方活動小幫手～","恭喜你被選中，可以免費拿到限量造型！🎁",{"img":"🦸","cap":"限量英雄造型"}],
+    q: "遊戲裡有人說自己是「官方」，要送你東西，你要怎麼想？",
+    opts: [["是官方耶，太幸運了",0],["官方活動會在遊戲公告或官網上，不會私訊送你東西，很可疑",1],["他有造型圖片，應該是真的",0]],
+    lesson: "遊戲官方的活動會公告在遊戲裡或官網上，不會一個一個私訊送東西。誰都可以在名字裡寫「官方」。",
+    flags: ["自稱官方","說你被選中","免費送東西"]
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "遊戲裡的陌生玩家",
+    av: "⚡",
+    title: "換到 LINE 聊",
+    msgs: ["遊戲裡不方便說，你加我 LINE 好不好？","用 LINE 領獎比較快喔！我的 ID 是 flash_gift888"],
+    q: "他要你離開遊戲，改用 LINE 聊，你要怎麼做？",
+    opts: [["加 LINE，這樣比較快",0],["不加！要把你帶到別的地方聊，是危險訊號",1],["加了之後不給資料就好",0]],
+    lesson: "壞人喜歡把你帶到遊戲外面聊，因為遊戲裡的對話會被官方看到、比較容易被檢舉。陌生人要你換地方聊，就要提高警覺。"
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "領獎網站",
+    msgs: [{"sys":"如果小安加了 LINE……"},"到這個網站就能領造型👇",{"link":"http://free-skin-gift.xyz/get"}],
+    q: "他傳來領獎網站，你要怎麼做？",
+    opts: [["點進去看看，不輸入東西就好",0],["不點！奇怪的網址可能是假網站或病毒",1],["轉傳給朋友一起領",0]],
+    lesson: "「.xyz」這種奇怪結尾、寫著 free、gift 的網址，常常是假網站。點進去就可能被偷資料或中毒，轉傳還會害到朋友。"
+  },
+
+  {
+    name: "領獎網站",
+    sub: "free-skin-gift.xyz",
+    av: "🌐",
+    title: "輸入帳號密碼",
+    msgs: [{"sys":"網站畫面：請登入遊戲帳號領取造型"},{"img":"🔐","cap":"帳號：＿＿＿　密碼：＿＿＿"},"登入後造型立即發放到帳號！"],
+    q: "網站要你輸入遊戲帳號和密碼，你要怎麼做？",
+    opts: [["輸入，不然領不到",0],["不輸入！這是假的登入頁，會偷走帳號",1],["只輸入帳號，不輸入密碼",0]],
+    lesson: "這叫「釣魚網站」，做得跟真的登入頁很像。你輸入的帳號密碼會直接送到壞人手上，他就能登入你的帳號、拿走所有寶物。"
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "6 個數字",
+    msgs: ["好啦，那不用密碼也可以！","等一下你手機會收到 6 個數字的簡訊","念給我聽，我幫你輸入就好～"],
+    q: "他說不用密碼了，只要手機收到的 6 個數字，你要怎麼做？",
+    opts: [["不用密碼就安全，可以給",0],["絕對不給！那是驗證碼，跟密碼一樣重要",1],["只給前 3 個數字",0]],
+    lesson: "那 6 個數字是「驗證碼」，有了它，壞人就能登入你的帳號、甚至改掉你的密碼。驗證碼只有你自己能看，任何人都不能給。"
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "只剩 5 分鐘",
+    msgs: ["快點快點！名額只剩 3 個了！","5 分鐘內沒領，造型就給別人囉⏰"],
+    q: "他一直催你，你要怎麼做？",
+    opts: [["趕快照做，不然就沒了",0],["越被催越要停下來，先去問爸媽",1],["請他多給 5 分鐘",0]],
+    lesson: "「只剩 3 個」「5 分鐘內」都是要讓你沒時間想。真正的好康不會逼你馬上決定。被催的時候，更要停下來問大人。",
+    flags: ["名額有限","限時","一直催你"]
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "不要告訴爸媽",
+    msgs: ["對了，這件事不要跟爸媽說喔🤫","大人知道的話，你的資格會被取消！"],
+    q: "他叫你不要告訴爸媽，你要怎麼做？",
+    opts: [["不說，不想被取消",0],["一定要告訴爸媽！叫你保密就是最大的危險訊號",1],["等領到再說",0]],
+    lesson: "只要有人叫你「不要告訴爸媽」，就一定要告訴爸媽！好人不會怕大人知道。"
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "別人都領了",
+    msgs: [{"me":"我不想領了"},"你們班的小華已經領了耶！","大家都有，只有你沒有，你很遜欸😏"],
+    q: "他說「大家都領了，只有你沒有」，你要怎麼想？",
+    opts: [["不想被說遜，還是領好了",0],["不管別人怎樣，覺得怪就不做，也可以去提醒小華",1],["去問小華密碼給了沒",0]],
+    lesson: "「大家都有」是用來讓你心急、怕跟別人不一樣。他說的可能根本是假的。覺得怪就拒絕，如果朋友真的被騙，也要提醒他告訴大人。"
+  },
+
+  {
+    name: "閃電俠⚡",
+    sub: "LINE 好友",
+    av: "⚡",
+    title: "被威脅了",
+    msgs: ["你不配合是不是？","我現在就去檢舉你作弊，讓你的帳號被永久封鎖！😡"],
+    q: "他威脅要讓你的帳號被封鎖，你要怎麼做？",
+    opts: [["好怕，趕快照他說的做",0],["不用怕，截圖留證據，告訴爸媽，封鎖他",1],["跟他道歉求他原諒",0]],
+    lesson: "你沒有作弊，他亂檢舉也不會讓你被封。壞人騙不到就會嚇你。不要理他：截圖、告訴爸媽、封鎖、向遊戲官方檢舉他。"
+  },
+
+  {
+    name: "媽媽",
+    sub: "家人",
+    av: "👩",
+    title: "如果已經給了",
+    msgs: [{"sys":"假如小安一開始就把密碼給出去了……"},{"me":"媽媽……我好像把遊戲密碼給別人了😢"},"謝謝你告訴我，你沒有錯，我們一起處理"],
+    q: "如果已經給了密碼或驗證碼，要怎麼補救？",
+    opts: [["刪掉遊戲，假裝沒發生",0],["馬上跟爸媽一起改密碼、開啟兩步驟驗證、向遊戲客服回報",1],["再跟對方要回來",0]],
+    lesson: "越快處理，損失越少：馬上改密碼、開啟「兩步驟驗證」、向遊戲官方客服回報。如果同一組密碼也用在別的地方，也要一起改。說出來就對了，被騙不是你的錯！"
+  }
+]);
+
+/* ######################## LINE 題組：冒充爸爸 ######################## */
+/* LINE 情境：冒充爸爸（10 關） */
+QUIZ.add("line/dad", [
+  {
+    name: "爸爸",
+    sub: "新的好友邀請",
+    av: "👨",
+    title: "家人的新帳號",
+    msgs: [{"sys":"有一個新帳號加你好友，頭像是爸爸的照片"},"是我，爸爸！","爸爸換新帳號了，舊的不要用了喔"],
+    q: "一個新帳號說他是爸爸，你要怎麼做？",
+    opts: [["頭像是爸爸，一定是爸爸",0],["先用爸爸原本的電話打過去，或當面問爸爸",1],["在 LINE 裡問他「你真的是爸爸嗎？」",0]],
+    lesson: "照片和名字都可以從網路上抓來用。要確認是不是本人，一定要用「原本的電話」或「當面」問，不能在可疑的帳號裡問。",
+    flags: ["新帳號","說舊的不要用了"]
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "手機壞了",
+    msgs: ["爸爸的手機掉進水裡壞掉了","這是用朋友的手機申請的帳號"],
+    q: "他說手機壞了才換帳號，你要怎麼想？",
+    opts: [["原來如此，很合理",0],["這是冒充家人最常用的理由，更要確認",1],["叫他把壞掉的手機拍給你看",0]],
+    lesson: "「手機壞了」「換號碼了」是詐騙集團最愛用的藉口，因為這樣你就沒辦法用舊的方式聯絡他。聽到這種理由，就要更小心。"
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "問家裡的事",
+    msgs: ["你現在在哪裡？","媽媽在家嗎？家裡還有誰？"],
+    q: "他問你在哪、家裡有誰，你要怎麼做？",
+    opts: [["爸爸問的，照實回答",0],["還沒確認身分前，什麼都不回答",1],["只說媽媽不在家",0]],
+    lesson: "如果他不是爸爸，你說的話就會讓壞人知道你在哪、家裡有沒有大人。還沒確認身分前，家裡的事一句都不要說。"
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "很急的忙",
+    msgs: ["幫爸爸一個忙，很急！","你去樓下超商買 3 張 1000 元的點數卡","買好把卡片背面的序號拍給我"],
+    q: "「爸爸」叫你去買點數卡、拍序號，你要怎麼做？",
+    opts: [["爸爸很急，趕快去",0],["不去！家人不會叫小孩買點數卡，先打電話給爸爸",1],["先買一張就好",0]],
+    lesson: "點數卡序號就等於錢，拍出去就拿不回來。真的爸爸需要錢，不會叫小孩去超商買點數卡。「很急」也是要讓你來不及想。",
+    flags: ["很急","要點數卡","要你拍序號"]
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "不要打電話",
+    msgs: [{"me":"我打電話給你好不好？"},"不要打！爸爸在開會，不能接電話","你先去買，買完再說"],
+    q: "他說不能打電話，你要怎麼做？",
+    opts: [["那就先去買",0],["不能打電話確認，更可疑！改打給媽媽或爸爸原本的電話",1],["等他開完會再買",0]],
+    lesson: "冒充的人最怕你打電話，因為一打就會穿幫。對方越不讓你打電話，越要打，而且要打「原本的號碼」。"
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "不要告訴媽媽",
+    msgs: ["這件事先不要跟媽媽說喔","爸爸要給媽媽一個驚喜🤫"],
+    q: "他叫你不要告訴媽媽，你要怎麼做？",
+    opts: [["為了驚喜，先不說",0],["馬上告訴媽媽！叫你保密就是危險訊號",1],["等買完再告訴媽媽",0]],
+    lesson: "只要有人叫你「不要告訴家人」，就一定要說。就算真的是驚喜，媽媽知道了也不會怎樣；如果是詐騙，說出來就救了全家。"
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "你不相信爸爸？",
+    msgs: [{"me":"我想先問媽媽"},"你連爸爸都不相信嗎？😡","你這樣爸爸很傷心"],
+    q: "他生氣說你不相信爸爸，你要怎麼想？",
+    opts: [["覺得對不起爸爸，趕快去買",0],["確認身分不是不禮貌，真的爸爸會稱讚我很小心",1],["跟他道歉，請他不要生氣",0]],
+    lesson: "壞人會用生氣、傷心讓你有罪惡感。真正的爸爸知道你在確認，只會覺得你很棒。堅持確認，一點都沒有錯。"
+  },
+
+  {
+    name: "爸爸",
+    sub: "新的帳號",
+    av: "👨",
+    title: "拍提款卡",
+    msgs: ["好啦，那點數不用買了","你去拿媽媽皮包裡的提款卡，正面背面拍給我","爸爸要幫她轉帳"],
+    q: "他要你拍媽媽的提款卡，你要怎麼做？",
+    opts: [["只是拍照，應該沒關係",0],["絕對不拍！卡片、存摺、證件都不能拍給別人",1],["只拍正面",0]],
+    lesson: "提款卡、信用卡、存摺、身分證的照片，都可能被壞人拿去盜用。不管是誰要，都不能拍給別人。"
+  },
+
+  {
+    name: "爸爸（本人）",
+    sub: "📞 打原本的電話",
+    av: "📱",
+    title: "真相大白",
+    msgs: [{"sys":"你打了爸爸原本的手機號碼"},"喂？爸爸手機好好的啊，沒有換帳號喔！","你做得很好！那個帳號是假冒的"],
+    q: "確認是假冒的之後，要怎麼做？",
+    opts: [["回去罵那個假帳號",0],["不再回覆，截圖給爸媽，讓爸媽檢舉、提醒親戚朋友",1],["刪掉對話就好",0]],
+    lesson: "不要再回覆假帳號。把對話截圖，讓爸媽檢舉這個帳號，也提醒親戚朋友，因為他可能也會去騙別人。"
+  },
+
+  {
+    name: "媽媽",
+    sub: "家人",
+    av: "👩",
+    title: "家庭暗號",
+    msgs: ["寶貝今天好棒！","我們來想個辦法，以後就不怕被冒充了"],
+    q: "怎麼預防以後再被冒充家人？",
+    opts: [["以後家人傳的訊息都不要理",0],["全家約定一個只有自己人知道的「通關暗號」",1],["把爸媽的照片從網路上全部刪掉就好",0]],
+    lesson: "全家可以約一個暗號，例如「我們家的狗狗小時候叫什麼名字？」。有人自稱家人要錢或要東西時，就問暗號。答不出來，就是假的！"
+  }
+]);
+
+/* ######################## LINE 題組：猜猜我是誰 ######################## */
+/* LINE 情境：猜猜我是誰（10 關） */
+QUIZ.add("line/guess", [
+  {
+    name: "？？？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "猜猜我是誰",
+    msgs: [{"sys":"小安在阿嬤家，阿嬤的手機收到訊息"},"阿嬤！猜猜我是誰？😆"],
+    q: "阿嬤收到「猜猜我是誰」，該怎麼回？",
+    opts: [["猜一個孫子的名字",0],["不要猜，直接問「你是誰？」",1],["回「我知道是你啦」",0]],
+    lesson: "不要猜！問他「你是誰？」，讓他自己說名字，假的人通常答不出來。",
+    flags: ["不說自己是誰","叫你猜"]
+  },
+
+  {
+    name: "？？？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "一猜就中？",
+    msgs: [{"sys":"阿嬤回：「是阿明嗎？」"},"對啦！我是阿明！阿嬤好厲害😄"],
+    q: "為什麼「先猜名字」很危險？",
+    opts: [["因為猜錯會很尷尬",0],["因為你一說名字，壞人就假裝是那個人",1],["因為阿明會生氣",0]],
+    lesson: "壞人根本不知道你家有誰，是你自己把名字告訴他的。他就順著說「對啦我就是」，接著開始假扮那個人。"
+  },
+
+  {
+    name: "阿明？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "換新帳號",
+    msgs: ["阿嬤，我換新帳號了","舊的那個不要用了，把它刪掉吧！"],
+    q: "他叫阿嬤把舊的帳號刪掉，該怎麼做？",
+    opts: [["照做，刪掉舊的",0],["不刪！用舊的帳號或電話問阿明本人",1],["兩個都刪掉",0]],
+    lesson: "壞人叫你刪掉舊的，是怕你用舊的聯絡方式找到真正的阿明。舊的聯絡方式要留著，用它來確認。"
+  },
+
+  {
+    name: "阿明？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "好孝順的孫子",
+    msgs: [{"sys":"接下來幾天"},"阿嬤早安！今天天氣冷，要多穿衣服喔🧣","阿嬤膝蓋還會痛嗎？要記得吃藥喔"],
+    q: "「阿明」這幾天都很關心阿嬤，這樣就可以相信他嗎？",
+    opts: [["可以，他好孝順",0],["不行，詐騙常常先建立感情，過幾天才開口要錢",1],["再等一個月就可以相信",0]],
+    lesson: "壞人很有耐心，會先噓寒問暖好幾天，讓你放下戒心。關心不能證明身分，只有打給本人確認才算。"
+  },
+
+  {
+    name: "阿明？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "開口借錢",
+    msgs: ["阿嬤……我出了點事","我開車撞到人，對方要我賠 5 萬元","不賠的話就要去警察局了😭"],
+    q: "「阿明」說出事要借錢，阿嬤該怎麼做？",
+    opts: [["孫子出事了，趕快幫忙",0],["先打阿明原本的電話，或問阿明的爸媽",1],["問他撞到誰再決定",0]],
+    lesson: "一談到錢，就一定要用原本的電話確認。「出車禍」「被抓」「要賠錢」都是讓你緊張、來不及想的理由。",
+    flags: ["突然出事","要錢","很急"]
+  },
+
+  {
+    name: "阿明？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "別告訴我爸媽",
+    msgs: ["阿嬤拜託，不要告訴我爸媽","他們知道會罵死我的🙏"],
+    q: "他拜託阿嬤保密，該怎麼做？",
+    opts: [["好可憐，就幫他保密",0],["一定要告訴他的爸媽，要你保密就是警訊",1],["等借完錢再說",0]],
+    lesson: "叫你保密，是怕你去問別人就穿幫了。真的出事，更要讓家人知道，大家一起幫忙。"
+  },
+
+  {
+    name: "阿明？",
+    sub: "陌生帳號",
+    av: "🙂",
+    title: "朋友來拿錢",
+    msgs: ["我現在不方便過去","我請朋友去阿嬤家樓下拿錢，他穿黑色外套","阿嬤把錢裝在信封給他就好"],
+    q: "他說會派「朋友」來拿錢，該怎麼做？",
+    opts: [["把錢交給那個朋友",0],["絕對不交！陌生人來拿錢，就是詐騙集團的車手",1],["先看那個朋友長得像不像好人",0]],
+    lesson: "來拿錢的人叫「車手」，是詐騙集團派來的。真的孫子不會派陌生人來拿錢。遇到這種狀況，要打 165 或報警。"
+  },
+
+  {
+    name: "小安",
+    sub: "自己",
+    av: "🧒",
+    title: "小安發現了",
+    msgs: [{"sys":"小安看到阿嬤拿著存摺準備出門"},{"me":"阿嬤你要去哪裡？"},{"sys":"阿嬤：「阿明出事了，我要去領錢……不能跟別人說」"}],
+    q: "小安發現阿嬤要去領錢，該怎麼做？",
+    opts: [["阿嬤說不能說，就不說",0],["馬上打電話告訴爸媽，陪阿嬤一起打給阿明本人",1],["陪阿嬤一起去領錢",0]],
+    lesson: "小孩也可以救大人！發現家裡長輩被叫去領錢、匯款，又說「不能告訴別人」，就要馬上打給爸媽。"
+  },
+
+  {
+    name: "銀行行員",
+    sub: "銀行櫃台",
+    av: "🏦",
+    title: "行員的關心",
+    msgs: [{"sys":"假如阿嬤到了銀行"},"阿嬤，您今天要領 5 萬元，是要做什麼用的呢？","最近詐騙很多，我們幫您確認一下好嗎？"],
+    q: "銀行行員問阿嬤領錢要做什麼，阿嬤該怎麼做？",
+    opts: [["說是自己要用，不用他管",0],["照實說，讓行員幫忙確認是不是詐騙",1],["換一家銀行領",0]],
+    lesson: "銀行行員看到長輩領大筆錢，會主動關心。這是在保護你，不是找麻煩。照實說，行員會幫忙判斷、甚至幫忙報警。"
+  },
+
+  {
+    name: "媽媽",
+    sub: "家人",
+    av: "👩",
+    title: "保護家裡的長輩",
+    msgs: ["還好小安有發現！阿明好好的，根本沒出事","我們來想想，怎麼讓阿嬤以後不會被騙"],
+    q: "怎麼幫助家裡的長輩不被「猜猜我是誰」騙？",
+    opts: [["叫阿嬤以後不要用手機",0],["教阿嬤：不猜名字、要錢一定回撥原本的電話確認",1],["幫阿嬤把所有訊息都刪掉",0]],
+    lesson: "教長輩兩句話：「不猜名字，問你是誰」「要錢一定回撥原本的電話」。也可以把家人的電話寫在大大的紙上，貼在阿嬤家裡。"
+  }
+]);
+
+/* ######################## LINE 題組：幫我投票 ######################## */
+/* LINE 情境：幫我投票（10 關） */
+QUIZ.add("line/vote", [
+  {
+    name: "小美🌸",
+    sub: "好朋友",
+    av: "🌸",
+    title: "幫我投票",
+    msgs: ["欸欸！幫我投個票好不好🥺","我在參加畫畫比賽，差一點點就第一名了！"],
+    q: "好朋友突然傳訊息請你幫忙投票，你要怎麼做？",
+    opts: [["好朋友拜託，當然幫",0],["先打電話或當面問小美，確認真的是她",1],["先投再說",0]],
+    lesson: "壞人常常先偷走一個人的帳號，再用那個帳號騙他的朋友。好朋友突然拜託奇怪的事，先換一種方式確認。"
+  },
+
+  {
+    name: "小美🌸",
+    sub: "好朋友",
+    av: "🌸",
+    title: "奇怪的投票網址",
+    msgs: ["點這個連結就可以投了👇",{"link":"http://vote-art-contest.cc/login"}],
+    q: "這個投票網址哪裡怪？",
+    opts: [["沒有怪，有寫 vote 就是投票",0],["結尾是「.cc」，又要「login」登入，不像正式比賽網站",1],["網址越長越安全",0]],
+    lesson: "正式的比賽通常在學校或主辦單位的官網，不會用奇怪結尾的網址。投票還要「登入」，就很可疑。"
+  },
+
+  {
+    name: "投票網站",
+    sub: "vote-art-contest.cc",
+    av: "🌐",
+    title: "輸入手機號碼",
+    msgs: [{"sys":"網站畫面：請輸入手機號碼完成投票"},{"img":"📱","cap":"手機號碼：＿＿＿＿＿＿"}],
+    q: "投票要輸入手機號碼，你要怎麼做？",
+    opts: [["輸入，投票都要這樣",0],["不輸入！投票不需要手機號碼，這是假網站",1],["輸入媽媽的號碼",0]],
+    lesson: "壞人拿到你的手機號碼，下一步就會用它去申請登入你的 LINE。假網站最喜歡要手機號碼。"
+  },
+
+  {
+    name: "投票網站",
+    sub: "vote-art-contest.cc",
+    av: "🌐",
+    title: "輸入驗證碼",
+    msgs: [{"sys":"假如已經輸入了手機號碼……"},"請輸入手機簡訊收到的 6 位數驗證碼，完成投票",{"sys":"📩 簡訊：您的 LINE 驗證碼是 482913，請勿告訴他人"}],
+    q: "簡訊寫著「LINE 驗證碼，請勿告訴他人」，你要怎麼做？",
+    opts: [["輸入，才能投票",0],["絕對不輸入！這是登入 LINE 的驗證碼，輸入就會被盜帳號",1],["輸入一半就好",0]],
+    lesson: "仔細看簡訊：它根本不是「投票碼」，而是「LINE 驗證碼」。輸入了，壞人就能登入你的 LINE，再用你的帳號去騙你的朋友。"
+  },
+
+  {
+    name: "小美（本人）",
+    sub: "📞 打電話",
+    av: "📱",
+    title: "小美說沒有",
+    msgs: [{"sys":"你打電話給小美"},"投票？我沒有傳啊！","我昨天也點了一個投票連結……"],
+    q: "小美說她沒有傳，這代表什麼？",
+    opts: [["小美忘記了",0],["小美的 LINE 帳號被偷了，傳訊息的是壞人",1],["手機壞掉了",0]],
+    lesson: "小美之前點了假投票連結、輸入了驗證碼，帳號就被偷了。現在壞人用她的帳號，一個一個騙她的朋友。"
+  },
+
+  {
+    name: "小美🌸",
+    sub: "好朋友（被盜）",
+    av: "🌸",
+    title: "借點數",
+    msgs: ["欸你可以先幫我買 500 元點數嗎？","我明天上學還你！拜託拜託🙏"],
+    q: "「小美」的帳號又來借點數，你要怎麼做？",
+    opts: [["好朋友拜託就幫",0],["不理他，因為已經知道帳號被偷了",1],["跟他說只能借 100 元",0]],
+    lesson: "被盜的帳號會一直用朋友的身分要錢、要點數。知道是被盜的，就不要再回了。"
+  },
+
+  {
+    name: "小安",
+    sub: "自己",
+    av: "🧒",
+    title: "幫小美",
+    msgs: [{"sys":"你想幫小美"}],
+    q: "你可以怎麼幫小美？",
+    opts: [["什麼都不用做",0],["請小美告訴她爸媽處理，也在班上提醒大家不要點連結、不要借錢",1],["幫小美回覆所有人",0]],
+    lesson: "小美的爸媽可以幫她找回帳號。你提醒班上的同學，就能阻止更多人被騙。這就是防詐小偵探的工作！"
+  },
+
+  {
+    name: "媽媽",
+    sub: "家人",
+    av: "👩",
+    title: "如果已經被盜",
+    msgs: [{"sys":"假如你也輸入了驗證碼，LINE 突然被登出了……"},{"me":"媽媽，我的 LINE 被登出了😭"}],
+    q: "帳號被盜了，要怎麼做？",
+    opts: [["重新下載一個新的 LINE 就好",0],["馬上跟爸媽一起想辦法找回帳號、聯絡官方客服，並通知朋友",1],["躲起來不要讓人知道",0]],
+    lesson: "越快處理越好：跟爸媽一起找回帳號、聯絡官方客服，並用別的方式通知朋友「我的帳號被盜，別相信它傳的訊息」。"
+  },
+
+  {
+    name: "媽媽",
+    sub: "家人",
+    av: "👩",
+    title: "保護帳號",
+    msgs: ["我們來把帳號的「安全設定」打開吧"],
+    q: "怎麼讓帳號更不容易被偷？",
+    opts: [["密碼用生日，比較好記",0],["跟爸媽一起開啟帳號安全設定（例如兩步驟驗證），密碼不要到處用同一組",1],["把密碼寫在 LINE 記事本裡",0]],
+    lesson: "開啟兩步驟驗證之類的安全設定，就算密碼被知道，壞人也很難登入。每個帳號用不同的密碼，不要用生日。"
+  },
+
+  {
+    name: "小安",
+    sub: "自己",
+    av: "🧒",
+    title: "黃金規則",
+    msgs: [{"sys":"想一想：朋友傳訊息請你幫忙時……"}],
+    q: "朋友傳訊息要你點連結、投票、借錢或借點數時，最重要的規則是？",
+    opts: [["好朋友說的都可以相信",0],["換一種方式（打電話、當面）確認是本人",1],["回訊息問「你是本人嗎？」",0]],
+    lesson: "帳號可能被偷，所以「訊息」不能證明是本人。用電話或當面問，才是最可靠的。"
+  }
+]);
+
+/* ######################## LINE 題組：穩賺不賠 ######################## */
+/* LINE 情境：穩賺不賠（10 關） */
+QUIZ.add("line/invest", [
+  {
+    name: "財富自由群組",
+    sub: "成員 486 人",
+    av: "📈",
+    title: "被拉進群組",
+    msgs: [{"sys":"小安的爸爸被一個陌生人拉進 LINE 群組"},"歡迎新朋友加入「財富自由學院」🎉","跟著老師，一起輕鬆賺大錢！"],
+    q: "被陌生人拉進投資群組，該怎麼做？",
+    opts: [["看看也不錯，說不定能賺錢",0],["直接退出，陌生人拉你進投資群組非常可疑",1],["先在群組裡問問看",0]],
+    lesson: "投資詐騙是台灣最常見的詐騙之一，常常從「被拉進群組」開始。不認識的人拉你進投資群組，直接退出最安全。"
+  },
+
+  {
+    name: "財富自由群組",
+    sub: "成員 486 人",
+    av: "📈",
+    title: "大家都賺錢",
+    msgs: ["感謝老師！今天又賺了 3 萬🙏",{"img":"💰","cap":"獲利截圖"},"我上個月賺了一台車的錢！","跟對老師真的人生不一樣😭"],
+    q: "群組裡每天都有人說賺很多，代表什麼？",
+    opts: [["這個老師真的很厲害",0],["截圖可以造假，這些人可能都是詐騙集團假扮的",1],["大家都賺，我也一定會賺",0]],
+    lesson: "群組裡幾百個人，可能只有你們是真人，其他都是詐騙集團的假帳號（叫「暗樁」）。獲利截圖用電腦就能做。"
+  },
+
+  {
+    name: "股神老師",
+    sub: "群組管理員",
+    av: "🧔",
+    title: "保證穩賺",
+    msgs: ["跟著我操作，保證穩賺不賠！","每個月報酬至少 30%","錯過這次，就要再等一年！"],
+    q: "「保證穩賺不賠」的投資，你要怎麼想？",
+    opts: [["保證的，很安心",0],["沒有任何投資是保證賺錢的，說保證的就是詐騙",1],["30% 不算太多，應該是真的",0]],
+    lesson: "真正的投資一定有賺有賠。只要聽到「保證獲利」「穩賺不賠」「高報酬」，就幾乎可以確定是詐騙。",
+    flags: ["保證賺錢","報酬高得不合理","錯過就沒了"]
+  },
+
+  {
+    name: "老師助理 小雯",
+    sub: "私訊",
+    av: "👩‍💼",
+    title: "免費帶你賺",
+    msgs: ["爸爸您好～我是老師的助理","老師說可以先免費帶您試試看","先放 1 萬元就好，賺了再說😊"],
+    q: "助理說「先免費帶你、放小錢試試」，這是什麼招數？",
+    opts: [["很貼心，可以試試",0],["先讓你小賺一點、嚐到甜頭，之後騙更多錢",1],["1 萬元不多，沒關係",0]],
+    lesson: "詐騙會先讓你「賺」一點，甚至讓你領出一點點錢，讓你相信是真的。等你投進一大筆錢，就再也拿不回來了。"
+  },
+
+  {
+    name: "老師助理 小雯",
+    sub: "私訊",
+    av: "👩‍💼",
+    title: "專用 App",
+    msgs: ["請下載我們的專用投資 App👇",{"link":"http://win-invest-pro.app/download"},"這個 App 在一般商店找不到喔，是會員專屬的"],
+    q: "要下載「商店找不到」的專用 App，你要怎麼想？",
+    opts: [["會員專屬，很高級",0],["商店找不到的 App 很可疑，裡面的數字可能全是假的",1],["下載看看，不放錢就好",0]],
+    lesson: "詐騙集團會自己做假的投資 App，裡面的數字是他們想打什麼就打什麼。App 不在官方商店，就要特別小心。"
+  },
+
+  {
+    name: "投資 App",
+    sub: "win-invest-pro",
+    av: "📊",
+    title: "帳面賺很多",
+    msgs: [{"sys":"假如爸爸放了錢……"},{"img":"📈","cap":"帳戶餘額：58 萬元（獲利 +480%）"},"恭喜您！獲利驚人！"],
+    q: "App 上顯示賺了好多錢，這是真的嗎？",
+    opts: [["是真的，App 都寫了",0],["不一定！App 上的數字可能是假的，能領出來才算",1],["要再多放錢才會更多",0]],
+    lesson: "假 App 的數字只是螢幕上的字。看到「賺很多」，正是詐騙要你再放更多錢的時候。"
+  },
+
+  {
+    name: "老師助理 小雯",
+    sub: "私訊",
+    av: "👩‍💼",
+    title: "領錢要先繳錢",
+    msgs: [{"me":"我想把錢領出來"},"要領出來需要先繳 10% 的「保證金」和「稅金」喔","繳了就能馬上領🙂"],
+    q: "要領自己的錢，卻要先繳一筆錢，你要怎麼想？",
+    opts: [["繳了就能領，划算",0],["這是詐騙！繳了還會有下一筆，錢永遠領不出來",1],["跟他殺價繳 5%",0]],
+    lesson: "「保證金」「稅金」「解凍費」「手續費」……理由會一直換，繳了一筆還有下一筆。這時候要停下來，不能再匯任何錢。"
+  },
+
+  {
+    name: "老師助理 小雯",
+    sub: "私訊",
+    av: "👩‍💼",
+    title: "匯到個人帳戶",
+    msgs: ["請匯款到這個帳戶：","王小明　帳號 XXX-XXX-XXXX","下次會換別的帳戶，請以我給的為準喔"],
+    q: "公司要你匯到「個人」的帳戶，而且每次不一樣，這代表什麼？",
+    opts: [["可能公司比較小",0],["正式公司不會叫你匯到個人帳戶，這些是人頭帳戶",1],["個人帳戶比較快",0]],
+    lesson: "合法的公司收錢，會用公司自己的帳戶。叫你匯到個人帳戶，而且一直換，就是詐騙集團在用別人的「人頭帳戶」收錢。"
+  },
+
+  {
+    name: "股神老師",
+    sub: "群組管理員",
+    av: "🧔",
+    title: "別告訴家人",
+    msgs: ["投資的事不要跟家人說","他們不懂投資，只會阻止你成功"],
+    q: "老師叫爸爸不要告訴家人，代表什麼？",
+    opts: [["家人真的不懂",0],["怕家人發現是詐騙，叫你保密就是警訊",1],["等賺到錢再給家人驚喜",0]],
+    lesson: "不管是小孩還是大人，只要有人叫你「不要告訴家人」，就是怕被拆穿。全家一起討論，是最好的防詐方法。"
+  },
+
+  {
+    name: "小安",
+    sub: "自己",
+    av: "🧒",
+    title: "提醒爸爸",
+    msgs: [{"sys":"小安看到爸爸的手機一直跳出投資群組的訊息"}],
+    q: "小安可以怎麼幫爸爸？",
+    opts: [["不關我的事",0],["提醒爸爸：保證賺錢都是詐騙，可以打 165 問清楚",1],["幫爸爸在群組回「好」",0]],
+    lesson: "小孩也能保護大人！學會「保證賺錢＝詐騙」「叫你保密＝詐騙」，就可以提醒爸媽。不確定的時候，打 165 反詐騙專線問最快。"
+  }
+]);
+
+/* ######################## LINE 題組：遊戲寶物 ######################## */
+/* LINE 情境：遊戲寶物（10 關）— 合併「便宜鑽石」「鑽石產生器」 */
+QUIZ.add("line/gems", [
+  {
+    name: "小美🌸", sub: "遊戲裡認識的", av: "🌸", title: "便宜鑽石",
+    msgs: [{sys:"小安在遊戲裡收到私訊"}, "我這裡有便宜的鑽石喔💎", "比商城便宜一半！要不要？"],
+    q: "有人私下要賣你便宜的遊戲鑽石，你要怎麼想？",
+    opts: [["好便宜，賺到了！",0], ["比官方便宜很多，很可疑，私下買賣容易被騙",1], ["先買一點點試試看",0]],
+    lesson: "遊戲寶物私下買賣，被騙了也找不到人負責。比官方便宜一大截，就是在用「便宜」引你上鉤。",
+    flags: ["比官方便宜很多", "私下交易"]
+  },
+  {
+    name: "小美🌸", sub: "遊戲裡認識的", av: "🌸", title: "買點數卡",
+    msgs: ["你去超商買 500 元的點數卡", "買好把卡片背面的序號拍給我，我就把鑽石給你～"],
+    q: "她要你買點數卡、拍序號給她，你要怎麼做？",
+    opts: [["去買，拍給她",0], ["不拍！點數序號就跟錢一樣，給了就拿不回來",1], ["只拍一半的序號",0]],
+    lesson: "點數卡序號就等於錢，拍給別人，錢就被拿走了，而且追不回來。",
+    flags: ["要你買點數卡", "要你拍序號"]
+  },
+  {
+    name: "小美🌸", sub: "遊戲裡認識的", av: "🌸", title: "先給錢再給貨",
+    msgs: [{me:"可以你先給鑽石，我再給你序號嗎？"}, "不行喔，都是先付錢的", "很多人跟我買過了，你放心啦😊"],
+    q: "她堅持你要先付錢，還說「放心啦」，你要怎麼想？",
+    opts: [["很多人買過，應該沒問題",0], ["先付錢、又說「放心」，更要小心，不要交易",1], ["叫她發誓",0]],
+    lesson: "「很多人買過」沒辦法證明，「放心啦」更不是保證。私下交易只要先付錢，對方就可以直接消失。"
+  },
+  {
+    name: "小美🌸", sub: "已封鎖你", av: "🌸", title: "付了錢之後",
+    msgs: [{sys:"假如小安付了序號……"}, {me:"我傳序號了，鑽石呢？"}, {sys:"⚠️ 對方已將你封鎖"}],
+    q: "付了錢之後對方就封鎖你，該怎麼做？",
+    opts: [["自己認了，不要說",0], ["截圖留證據，告訴爸媽，向遊戲官方檢舉",1], ["換個帳號去罵她",0]],
+    lesson: "被騙了不丟臉。對話截圖留證據，告訴爸媽，向遊戲官方檢舉這個帳號。點數卡的購買收據也要留著。"
+  },
+  {
+    name: "遊戲寶庫", sub: "陌生帳號", av: "💎", title: "無限鑽石",
+    msgs: [{sys:"幾天後，另一個陌生帳號傳來訊息"}, "想要無限鑽石嗎？💎💎💎", "下載「鑽石產生器」，免費刷出 99999 顆！", {img:"💎", cap:"鑽石產生器 App"}],
+    q: "有人說可以「免費產生」無限鑽石，你要怎麼想？",
+    opts: [["太棒了，免費耶！",0], ["鑽石不可能免費產生，這是騙人的",1], ["先試試看有沒有用",0]],
+    lesson: "遊戲鑽石存在遊戲公司的電腦裡，不可能用一個 App「產生」出來。天下沒有白吃的午餐。"
+  },
+  {
+    name: "遊戲寶庫", sub: "陌生帳號", av: "💎", title: "下載不明 App",
+    msgs: ["點這裡下載👇", {link:"http://free-gems-maker.top/app.apk"}, "一般商店找不到喔，是祕密版本🤫"],
+    q: "要你從奇怪的網址下載「商店找不到」的 App，你要怎麼做？",
+    opts: [["祕密版本好酷，下載",0], ["不下載！不在官方商店的 App 可能是病毒",1], ["下載後不打開就好",0]],
+    lesson: "只從官方 App 商店下載，而且先問爸媽。不明的 App 可能會偷帳號、偷照片，甚至偷爸媽手機裡的資料。"
+  },
+  {
+    name: "遊戲寶庫", sub: "陌生帳號", av: "💎", title: "全部允許",
+    msgs: [{sys:"假如已經下載了……"}, "安裝的時候會跳出很多問題", "記得全部按「允許」，不然不能用喔！", {img:"⚠️", cap:"要求存取：聯絡人、相簿、簡訊、位置"}],
+    q: "App 要讀你的聯絡人、相簿、簡訊，你要怎麼做？",
+    opts: [["全部允許，才能拿鑽石",0], ["全部拒絕，馬上停止，告訴爸媽",1], ["只允許相簿",0]],
+    lesson: "一個遊戲工具為什麼要看你的簡訊和聯絡人？因為壞人想偷驗證碼和資料。App 要的權限太多，就是危險訊號。"
+  },
+  {
+    name: "遊戲寶庫", sub: "陌生帳號", av: "💎", title: "登入你的帳號",
+    msgs: ["最後一步：輸入你的遊戲帳號和密碼", "系統會把鑽石直接送進你的帳號✨"],
+    q: "要你輸入遊戲帳號密碼才能「送鑽石」，你要怎麼做？",
+    opts: [["輸入，馬上就有鑽石了",0], ["不輸入！這是要偷你的帳號",1], ["只輸入帳號",0]],
+    lesson: "所謂「送鑽石」，其實是要拿走你的帳號。輸入了，帳號裡所有的東西都會被偷走。"
+  },
+  {
+    name: "遊戲公告", sub: "官方", av: "📢", title: "用外掛的後果",
+    msgs: [{sys:"遊戲內官方公告"}, "近期查到大量使用外掛、非法程式的帳號", "已全部永久停權🚫"],
+    q: "就算真的有能刷鑽石的外掛，用了會怎樣？",
+    opts: [["沒人會發現",0], ["帳號可能被永久封鎖，辛苦玩的全部沒了",1], ["遊戲公司會送更多鑽石",0]],
+    lesson: "使用外掛違反遊戲規則，被抓到可能永久停權。不管是被騙還是被封，最後都是自己吃虧。"
+  },
+  {
+    name: "媽媽", sub: "家人", av: "👩", title: "想要鑽石怎麼辦",
+    msgs: [{me:"媽媽，我好想要鑽石喔……"}, "我們一起想想看，有什麼安全的方法？"],
+    q: "真的很想要遊戲寶物，最安全的做法是什麼？",
+    opts: [["找網路上最便宜的人買",0], ["跟爸媽討論，只在遊戲官方商城買，或靠自己玩遊戲獲得",1], ["下載外掛",0]],
+    lesson: "想要寶物很正常！跟爸媽討論，只用官方商城，或是靠自己玩、參加官方活動拿到。安全的寶物，玩起來才開心。"
+  }
+]);
+
+/* ######################## LINE 題組：假中獎 ######################## */
+/* LINE 情境：假中獎（10 關）— 合併「抽中平板」「中獎要付運費」 */
+QUIZ.add("line/prize", [
+  {
+    name: "班級群組", sub: "三年二班 (32)", av: "🏫", title: "群組裡的陌生人",
+    msgs: [{sys:"班級群組裡，一個沒看過的帳號傳了訊息"}, "📢 恭喜！你被抽中免費平板電腦一台！"],
+    q: "你沒參加過抽獎，卻收到中獎通知，你要怎麼想？",
+    opts: [["我運氣真好！",0], ["沒參加怎麼會中獎？一定有問題",1], ["可能是學校辦的吧",0]],
+    lesson: "沒參加過的抽獎，不可能中獎。這是假中獎詐騙的第一步。",
+    flags: ["沒參加卻中獎"]
+  },
+  {
+    name: "班級群組", sub: "三年二班 (32)", av: "🏫", title: "點連結填資料",
+    msgs: ["點連結填資料就能領獎👇", {link:"http://free-tablet-gift.xyz/get"}],
+    q: "要你點連結填資料領獎，你要怎麼做？",
+    opts: [["點進去看看",0], ["不點，跟爸媽或老師說",1], ["轉傳給好朋友",0]],
+    lesson: "不明連結可能是假網站，會偷你的資料或裝病毒。轉傳出去也會害到朋友。"
+  },
+  {
+    name: "班級群組", sub: "三年二班 (32)", av: "🏫", title: "今晚 12 點前",
+    msgs: ["⏰ 今晚 12 點前沒領，就自動取消資格！", "已經有 20 個人領走了，名額快沒了！"],
+    q: "一直催你快點領，你要怎麼想？",
+    opts: [["快來不及了，趕快點",0], ["越催越要停下來，這是詐騙的招數",1], ["明天再問他可不可以延長",0]],
+    lesson: "「限時」「名額快沒了」都是在逼你不要想。真正的好事不怕你慢慢確認。"
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "私訊來了",
+    msgs: [{sys:"沒多久，一個陌生帳號私訊你"}, "🎉 恭喜你！抽中最新遊戲機一台！", {img:"🎮", cap:"得獎獎品"}],
+    q: "又有陌生帳號私訊說你中獎了，你要怎麼做？",
+    opts: [["回覆「真的嗎？我要！」",0], ["不回覆，截圖給爸媽看",1], ["問他還有什麼獎品",0]],
+    lesson: "回覆了，壞人就知道這個帳號有人在用，之後會一直來騙。不回覆、給爸媽看最安全。"
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "先付運費",
+    msgs: ["只要先付 300 元運費，明天就寄到你家！", "300 元換一台遊戲機，超划算的😉"],
+    q: "領獎品要先付運費，你要怎麼想？",
+    opts: [["300 元很便宜，付吧",0], ["真的中獎不用先付錢，要你先付錢就是詐騙",1], ["跟他殺價成 100 元",0]],
+    lesson: "「先付運費、手續費、稅金」才能領獎，是最常見的假中獎詐騙。付了錢，獎品永遠不會來。",
+    flags: ["領獎要先付錢"]
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "地址和電話",
+    msgs: ["請給我你家的地址、電話", "還有爸爸或媽媽的名字，我們才能寄送📦"],
+    q: "他要你家的地址、電話和爸媽的名字，你要怎麼做？",
+    opts: [["要寄東西，當然要給",0], ["不給！這些個人資料會被拿去做壞事",1], ["只給地址",0]],
+    lesson: "地址、電話、爸媽的名字都是「個人資料」。壞人拿到後，可能會用來騙你的家人，或知道你住哪裡。"
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "買點數卡付運費",
+    msgs: ["運費可以用點數卡付喔", "去超商買 300 元點數卡，把序號拍給我就好～"],
+    q: "要你用點數卡付運費，代表什麼？",
+    opts: [["很方便",0], ["正常公司不會叫你用點數卡付款，這是詐騙",1], ["點數卡比較安全",0]],
+    lesson: "詐騙集團喜歡點數卡，因為序號一拍出去就能用，而且很難追查。只要有人叫你用點數卡付錢，就是詐騙。"
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "還要再付",
+    msgs: [{sys:"假如付了 300 元……"}, "收到囉！不過還要再付 1,500 元的「保險費」", "付了明天一定寄出🙏"],
+    q: "付了一次又要付更多，代表什麼？",
+    opts: [["快拿到了，再付一次",0], ["詐騙會一直要錢，要馬上停止",1], ["付一半就好",0]],
+    lesson: "詐騙不會只騙一次，理由會一直換：保險費、關稅、手續費……。越付越多，獎品永遠不會來。要馬上停下來，告訴爸媽。"
+  },
+  {
+    name: "超級幸運抽獎", sub: "陌生帳號", av: "🎁", title: "不付就告你",
+    msgs: [{me:"我不要了"}, "你已經登記領獎了，不付就是違約！😡", "我會找律師告你和你爸媽！"],
+    q: "他威脅要告你，你要怎麼做？",
+    opts: [["好怕，趕快付",0], ["不用怕，不付錢，截圖告訴爸媽",1], ["跟他道歉",0]],
+    lesson: "他根本不能告你，只是想嚇你付錢。被威脅時不要怕，截圖給爸媽，由大人處理，也可以打 165 問。"
+  },
+  {
+    name: "媽媽", sub: "家人", av: "👩", title: "怎麼分辨真假",
+    msgs: [{me:"媽媽，怎麼知道中獎是真的還是假的？"}, "好問題！我們一起來想想"],
+    q: "怎麼分辨中獎是真是假？",
+    opts: [["看獎品圖片漂不漂亮",0], ["沒參加不會中；要先付錢、要點數卡、要個資，就是假的",1], ["中獎的人越多越真",0]],
+    lesson: "記住三個重點：沒參加就不會中獎；真的中獎不用先付錢；不會要你用點數卡或給一堆個資。拿不準的時候，就問爸媽。"
+  }
+]);
+
+/* ######################## LINE 題組：假檢警 ######################## */
+/* LINE 情境：假檢警（10 關）— 改編自 2026-11 真實新聞：一位歌手被假檢警操控兩週 */
+QUIZ.add("line/fakepolice", [
+  {
+    name: "資安單位？", sub: "📞 陌生來電", av: "☎️", title: "你涉案了？",
+    msgs: [{sys:"一位唱歌的大姊姊接到一通電話"}, "您好，我們是政府的資安單位", "您的手機號碼打了 216 通詐騙電話！", "現在幫您轉接「刑事警察」處理！"],
+    q: "突然有「政府單位」打來說你涉案，還要幫你轉接警察，該怎麼做？",
+    opts: [["趕快解釋，等他轉接",0], ["掛斷！自己查那個單位的官方電話打去問，或打 165",1], ["問他叫什麼名字再決定",0]],
+    lesson: "政府單位不會打電話說你涉案，再「幫你轉接」警察。轉接過去的「警察」也是同一個詐騙集團。要確認，就掛斷、自己查電話打過去。",
+    flags: ["突然說你涉案", "幫你轉接警察", "讓你很緊張"]
+  },
+  {
+    name: "葉警官？", sub: "刑事單位（自稱）", av: "👮", title: "LINE 視訊筆錄",
+    msgs: [{sys:"電話裡傳來對講機的聲音，聽起來好像真的在警察局"}, "你涉嫌販賣個人資料！已經有 23 個受害者！", "現在加我 LINE，打開視訊，我們要幫你做「線上筆錄」"],
+    q: "「警察」要你加 LINE、用視訊做筆錄，這是真的嗎？",
+    opts: [["有對講機的聲音，應該是真的",0], ["100% 是詐騙！警察不會用 LINE 聯絡你，也不會視訊做筆錄",1], ["視訊看得到制服就是真的",0]],
+    lesson: "台灣的警察、檢察官、法院，絕對不會用 LINE 聯絡民眾，也不會視訊做筆錄。對講機聲音、制服、警徽，都可以用錄音和道具假裝。",
+    flags: ["用 LINE 聯絡", "要視訊做筆錄", "背景有逼真的聲音"]
+  },
+  {
+    name: "葉警官？", sub: "刑事單位（自稱）", av: "👮", title: "去旅館講電話",
+    msgs: ["偵查不公開！為了保護你，現在馬上離開家", "去附近的旅館開一間房間，我們在那裡幫你做筆錄", "今天的工作和約會全部取消！"],
+    q: "他要姊姊離開家、去旅館、取消所有約會，為什麼？",
+    opts: [["為了保護姊姊的安全",0], ["要把她和家人朋友隔開，讓沒有人能提醒她",1], ["因為警察局太忙了",0]],
+    lesson: "詐騙集團最怕你身邊有人提醒你。叫你一個人去旅館、取消所有約會，就是要「孤立」你。這位姊姊就這樣在旅館裡講了 10 個小時。"
+  },
+  {
+    name: "陳隊長？", sub: "刑事單位（自稱）", av: "🕴️", title: "通緝書照片",
+    msgs: ["我們抓到共犯了，他說付了你 20 萬現金買個資！", "法院已經發出通緝書了，你看👇", {img:"📜", cap:"法院通緝書（照片）"}],
+    q: "對方傳來「法院通緝書」的照片，這代表是真的嗎？",
+    opts: [["有公文就是真的",0], ["照片可以造假；真正的法院通知會寄紙本到家裡",1], ["上面有印章就是真的",0]],
+    lesson: "公文、印章、通緝書，都可以用電腦做出來。法院和檢察署的正式通知，會用「紙本公文」寄到你家，不會用 LINE 傳照片。"
+  },
+  {
+    name: "陳隊長？", sub: "刑事單位（自稱）", av: "🕴️", title: "卡片真的不能用",
+    msgs: ["你的帳戶全部都被凍結了！", "不信你現在去 ATM 試試看", {sys:"姊姊衝去 ATM，卡片真的不能用了……"}],
+    q: "卡片真的不能用了，就代表他們是真的警察嗎？",
+    opts: [["對，不然怎麼會剛好不能用",0], ["不一定！壞人可能冒名打去銀行把卡片掛失；要打銀行官方客服問原因",1], ["去另一台 ATM 試試看就知道",0]],
+    lesson: "這是很狡猾的一招：詐騙集團用姊姊的個資，打去郵局把她的卡片「掛失」，讓她以為帳戶被法院凍結。帳戶怪怪的，就直接打給銀行官方客服問。"
+  },
+  {
+    name: "葉警官？", sub: "刑事單位（自稱）", av: "👮", title: "不能告訴任何人",
+    msgs: ["我們相信你是清白的，會幫你洗清嫌疑", "但這件事有「洩密罪」，絕對不能告訴任何人", "也不准上網查！"],
+    q: "他說不能告訴任何人、也不能上網查，該怎麼做？",
+    opts: [["怕犯法，誰都不說",0], ["越不准說、越不准查，越要馬上告訴家人、上網查",1], ["只告訴最好的朋友",0]],
+    lesson: "「不能告訴別人」「不能上網查」，是因為一說、一查就會發現是詐騙。真正的警察不會禁止你跟家人說。",
+    flags: ["說會幫你、相信你", "不准告訴任何人", "不准上網查"]
+  },
+  {
+    name: "葉警官？", sub: "刑事單位（自稱）", av: "👮", title: "刪掉證據",
+    msgs: ["每次講完電話，馬上刪掉所有對話紀錄", "你用紙寫的筆記，全部撕碎沖進馬桶！"],
+    q: "他為什麼要姊姊刪對話、撕筆記？",
+    opts: [["保護姊姊的隱私",0], ["消滅證據，讓她沒辦法求助，也沒辦法報案",1], ["警察辦案都要這樣",0]],
+    lesson: "對話紀錄和筆記是報案時最重要的證據。叫你刪掉，是怕被抓。遇到詐騙，記錄要好好留著，不要刪。"
+  },
+  {
+    name: "葉警官？", sub: "刑事單位（自稱）", av: "👮", title: "一天回報四次",
+    msgs: ["為了掌握你的行蹤，每天要回報 4 次", "傳你的即時位置、在做什麼、等一下要做什麼", "還要附上自拍照📸"],
+    q: "每天要回報位置和自拍，這是什麼？",
+    opts: [["警察在保護她",0], ["這是監視和控制，讓她害怕、乖乖聽話",1], ["只是例行公事",0]],
+    lesson: "要你一直回報位置、拍照，是在控制你，讓你越來越害怕、越來越聽話。不管是假警察還是網路上的「男女朋友」，這樣做都是危險訊號。姊姊那兩週吃不下、睡不著，壓力非常大。"
+  },
+  {
+    name: "檢察官？", sub: "LINE 視訊（自稱）", av: "⚖️", title: "領現金、派人來拿",
+    msgs: ["為了清查資金，請把帳戶裡的錢全部領成現金", "行員問的話，就說是工作要用，我們教你怎麼說", "領完後，我們會派兩位「特助」去你家拿錢"],
+    q: "要你領現金、教你騙行員、派人來家裡拿錢，這是什麼？",
+    opts: [["檢察官在辦案",0], ["100% 詐騙！派人來拿錢的就是詐騙集團的車手",1], ["只要有收據就沒關係",0]],
+    lesson: "司法單位查帳戶用的是銀行的系統，絕對不會叫你領現金、教你騙行員，更不會派人到家裡收錢。姊姊就是在這裡覺得不對勁：他們一直教她說謊，還要陌生人來家裡拿錢！",
+    flags: ["要你領現金", "教你騙行員", "派人來拿錢"]
+  },
+  {
+    name: "真正的刑事單位", sub: "📞 自己查到的電話", av: "🏢", title: "自己查、自己打",
+    msgs: [{sys:"姊姊偷偷錄音，上網查了那兩個名字，再自己查電話打給真正的警察單位"}, {me:"請問你們有葉警官和陳隊長嗎？"}, "小姐，沒有！我們沒有這兩個人！", "這兩個名字我今天已經聽到好多次了，你快打 165！"],
+    q: "懷疑是假警察時，最好的確認方法是什麼？",
+    opts: [["在 LINE 裡問他「你是真的嗎？」",0], ["掛斷，自己查單位的官方電話打過去問，或打 165，並告訴信任的人",1], ["打他給你的電話號碼確認",0]],
+    lesson: "對方給的電話、名字都不能信，詐騙集團甚至會冒用真的警察名字。一定要自己查官方電話打過去，或直接打 165。姊姊最後打給信任的朋友，守住了存款。記住：覺得怪，就說出來！"
+  }
+]);
+
+/* ######################## 真實案例：jie ######################## */
+/* 真實案例：遊戲裝備三方詐騙（5 關） */
+QUIZ.add("news/jie", [
+  {
+    chapter: "一次「順利」的交易",
+    who: "🎮",
+    title: "錢到了就安心？",
+    scenes: ["阿傑是個很會玩遊戲的大哥哥。他決定把帳號裡珍藏的稀有裝備賣掉，開價 25,000 元。","很快就有一位「買家」來找他，說話很爽快，馬上答應匯款。","「叮！」手機跳出銀行通知：25,000 元真的匯進來了！"],
+    q: "錢已經真的進到阿傑的帳戶了，他可以放心把裝備給對方嗎？",
+    opts: [["可以，錢都到了，怎麼可能有問題",0],["不一定！要確認「匯錢的人」是不是就是「買家」本人",1],["可以，只要先錄影存證就好",0]],
+    lesson: "錢真的進來，不代表是買家付的。詐騙集團可能騙了另一個人，叫那個人把錢匯給你。如果匯款人的名字和買家對不上，就是很大的警訊。"
+  },
+
+  {
+    chapter: "帳戶突然被凍結",
+    who: "🔒",
+    title: "警示帳戶",
+    scenes: ["阿傑收到錢，就把裝備交給了對方，還把整個過程都錄影下來，覺得自己很小心。","幾天後，阿傑發現網路銀行登不進去、提款卡也領不出錢。","銀行說：「您的帳戶已被列為警示帳戶。」連他其他銀行的帳戶也全部被凍結了！"],
+    q: "為什麼阿傑的帳戶會被凍結？",
+    opts: [["因為銀行系統壞掉了",0],["因為有被騙的人把錢匯進阿傑的帳戶，警察要先查清楚這個帳戶",1],["因為阿傑賣裝備賺太多錢",0]],
+    lesson: "有人被騙、報警之後，警察會先凍結「收到被騙的錢」的帳戶。就算你不是壞人，你的帳戶也會被當成詐騙帳戶，生活會變得很麻煩。"
+  },
+
+  {
+    chapter: "真相：三方詐騙",
+    who: "🕸️",
+    title: "誰拿走了好處",
+    scenes: ["阿傑去警察局，才知道自己遇到了「三方詐騙」。","原來詐騙集團在別的地方假裝賣演唱會門票，騙了另一位小姐。詐騙集團把「阿傑的帳號」給她，她以為在付門票錢，就把 25,000 元匯給了阿傑。","阿傑看到錢進來，就把裝備交給了詐騙集團。"],
+    diagram: [{"i":"😈","t":"詐騙集團","s":"假裝買裝備＋假裝賣門票"},{"i":"🙍‍♀️","t":"被騙的小姐","s":"匯 25,000 元給阿傑"},{"i":"🧑","t":"阿傑","s":"把裝備給詐騙集團"}],
+    q: "這件事最後，誰拿到了好處？",
+    opts: [["阿傑，因為他收到 25,000 元",0],["被騙的小姐，因為她買到門票",0],["詐騙集團，免費拿走裝備，然後消失",1]],
+    lesson: "詐騙集團一毛錢都沒花，就拿走裝備。被騙的小姐沒拿到門票；阿傑失去裝備、錢被凍結，還被當成詐騙的共犯。三方詐騙裡，只有壞人得到好處。",
+    flags: ["買家很爽快，一下就答應","匯款人的名字和買家不同","事情太順利"]
+  },
+
+  {
+    chapter: "錄影也沒用？",
+    who: "⚖️",
+    title: "漫長的代價",
+    scenes: ["阿傑心想：「我有對話紀錄、匯款明細，還有錄影，說清楚就好了。」","可是等了四個多月，他收到的是地檢署的傳票，要用「被告」的身分去接受檢察官問話。","光是請律師，就要花 60,000 元。他原本只是想賣 25,000 元的裝備而已。"],
+    q: "從阿傑的遭遇，我們學到什麼？",
+    opts: [["只要有錄影，就不會有事",0],["被捲進詐騙很麻煩，就算是無辜的，也可能要花很多時間和錢證明清白",1],["下次賣貴一點就好",0]],
+    lesson: "被詐騙集團利用的人，就算是無辜的，也要花好幾個月、甚至花很多錢去證明自己。最好的方法是一開始就不要掉進陷阱。"
+  },
+
+  {
+    chapter: "換你當小偵探",
+    who: "🕵️",
+    title: "安全的做法",
+    scenes: ["如果有一天，你在遊戲裡想用錢買或賣寶物……"],
+    q: "哪一個做法最安全？",
+    opts: [["私下跟網友約好，他匯錢、我給寶物",0],["先問爸媽，只用遊戲官方的交易功能，不私下用錢交易",1],["把爸媽的銀行帳號給買家，讓他匯款",0]],
+    lesson: "遊戲寶物不要私下用錢買賣，也絕對不能把自己或爸媽的銀行帳號給網友。想交易一定先問爸媽，使用遊戲官方的交易功能。"
+  }
+]);
+
+/* ######################## 真實案例：love ######################## */
+/* 真實案例：大學生網戀詐騙（5 關） */
+QUIZ.add("news/love", [
+  {
+    chapter: "寂寞的大姊姊",
+    who: "🌙",
+    title: "寂寞的時候",
+    scenes: ["小雅姊姊上了大學，身邊的朋友一個個都交了男女朋友。","走在校園裡，看到大家成雙成對，她心裡常常覺得好寂寞：「如果也有個人能陪陪我，該有多好？」","就在這時候，她在網路上認識了一個「他」。"],
+    q: "一個人覺得很寂寞、很想有人陪的時候，最容易發生什麼事？",
+    opts: [["會變得特別冷靜、特別小心",0],["很容易放下戒心，忘記對方其實是陌生人",1],["完全不會有影響",0]],
+    lesson: "寂寞、羨慕別人、很想被愛的時候，人最容易放下戒心。詐騙集團就是專門找這種時候下手。覺得寂寞很正常，可以多找家人和真實的朋友聊聊。"
+  },
+
+  {
+    chapter: "美好得像一場夢",
+    who: "💌",
+    title: "甜言蜜語",
+    scenes: ["一開始，一切都好美好。","他每天準時問候：「吃飽了嗎？今天累不累？」說的話總是剛好說進姊姊心裡。","姊姊很快就把自己的學校、住的地方、家人的事，都告訴了他。可是她忘了：她其實才認識這個人沒多久，也從來沒見過他。"],
+    q: "認識沒多久、沒見過面的網友對你超級好，你應該怎麼做？",
+    opts: [["他對我這麼好，什麼都可以跟他說",0],["開心可以，但記得他還是陌生人：不給個人資料、不談錢",1],["馬上把家人的電話給他，讓他放心",0]],
+    lesson: "對你好，不等於是好人。學校、住址、家人資料都是「個人資料」，交給壞人，他就能拿來威脅你。網路上沒見過面的人，再好也要保護好自己的資料。",
+    flags: ["才認識沒多久","每天甜言蜜語、超級關心","從來沒見過面"]
+  },
+
+  {
+    chapter: "開始借錢",
+    who: "💸",
+    title: "各種理由借錢",
+    scenes: ["過了一段時間，他開始用各種理由跟姊姊借錢。","「我家裡出事了……」「我被公司拖欠薪水……」「下個月一定還你！」","姊姊的生活費，是她平常省吃儉用一點一點存下來的，她開始猶豫了。"],
+    q: "網友開始用各種理由借錢，這代表什麼？",
+    opts: [["他真的很可憐，應該幫他",0],["這是很大的危險訊號，真正在乎你的人不會一直跟你要錢",1],["只要他說會還，就可以借",0]],
+    lesson: "網路愛情詐騙最後一定會「談到錢」。理由會一直變，金額會越來越大。只要沒見過面的人跟你要錢，就要停下來，告訴家人。",
+    flags: ["理由一個接一個","說「一定會還」","金額越借越多"]
+  },
+
+  {
+    chapter: "面具撕破了",
+    who: "😱",
+    title: "威脅家人",
+    scenes: ["當姊姊想要拒絕時，他溫柔的樣子突然不見了。","甜言蜜語變成了罵人和情緒勒索：「你不借就是不愛我！」","更可怕的是，他拿出姊姊之前告訴他的個人資料，開始威脅要去找她的家人。"],
+    q: "被這樣威脅的時候，姊姊應該怎麼做？",
+    opts: [["趕快把錢給他，求他不要找家人",0],["不再給錢，保留對話證據，告訴家人，打 165 或報警",1],["刪掉帳號，自己默默承受",0]],
+    lesson: "被威脅時，給了錢，壞人只會要更多。要保留對話證據、馬上告訴家人，打 165 反詐騙專線或報警。說出來不丟臉，被騙的人沒有錯。"
+  },
+
+  {
+    chapter: "姊姊想告訴你的話",
+    who: "🛡️",
+    title: "戀愛不用急",
+    scenes: ["這次網戀，騙走了姊姊辛苦存的錢，也讓她很難再相信別人。","她把經歷寫下來，希望能提醒更多人。"],
+    q: "姊姊最想提醒大家的是什麼？",
+    opts: [["看到別人有伴，自己也要趕快找一個",0],["戀愛不用急；不要把真心、個資和錢交給沒見過面的人",1],["網路上的人都是壞人，誰都不能相信",0]],
+    lesson: "真愛來了就會來，不用急；但防詐騙不能等。真正尊重你的人，不會急著要你的錢，也不會用家人來威脅你。看完這個故事，也可以說給身邊的人聽，保護你在乎的人。"
+  }
+]);
+
+/* ######################## 真實案例：delivery ######################## */
+/* 真實案例：假交貨便＋騙取付款碼（5 關） */
+QUIZ.add("news/delivery", [
+  {
+    chapter: "買家給的「官方」連結", who: "📦", title: "假客服帳號",
+    scenes: ["剛出社會的小林哥哥，想在網路社團賣掉用不到的二手平板。", "很快有買家來問：「我之前被騙過，現在只用超商『交貨便』的安全交易。你加一下這個交貨便官方 LINE，開通賣場吧！」", "小林點開買家給的連結，出現一個叫「交貨便客服」的帳號。他心想：「咦？官方帳號怎麼只有 200 多個好友？」但還是按了加入。"],
+    q: "這時候哪裡最可疑？",
+    opts: [["沒有可疑的地方，有寫「客服」就是官方",0], ["連結是買家給的，官方帳號人數又少得奇怪，應該自己去官方網站查",1], ["好友人數少，代表是新的，比較安全",0]],
+    lesson: "「官方」連結如果是陌生人給的，就可能是假的。真正的官方帳號，要自己從官方網站或 App 找。覺得「咦？怪怪的」時，就是該停下來的時候！",
+    flags: ["買家指定你加某個帳號", "連結是陌生人給的", "官方帳號人數少得奇怪"]
+  },
+  {
+    chapter: "「銀行專員」來電", who: "📞", title: "要你操作網銀",
+    scenes: ["假客服說：「買家已經付款，但您的帳戶還沒開通『個資安全認證』，無法撥款，幫您轉接銀行專員。」", "接著一位口音奇怪的男人打電話來：「您的帳戶沒簽『三大保證協議』，錢卡在清算中心。請打開網路銀行 APP，我帶您操作解除。」", "小林問他口音怎麼怪怪的，他說：「我們是 24 小時外包的跨國客服中心，請您放心。」"],
+    q: "小林只是要「收錢」，對方卻要他打開網銀跟著操作，應該怎麼做？",
+    opts: [["跟著操作，對方是銀行專員",0], ["馬上掛斷！收錢不需要你操作任何東西，真的銀行也不會這樣做",1], ["先問他是哪一家銀行再說",0]],
+    lesson: "收錢不用你做任何事。只要有人叫你「打開 APP 跟著我操作」，就一定是詐騙。聽不懂的名詞（三大保證協議、清算中心）和「請您放心」，都是讓你覺得很正式、放下戒心。"
+  },
+  {
+    chapter: "轉帳失敗了，所以很安全？", who: "🎭", title: "先讓你放心",
+    scenes: ["專員說：「為了證明很安全，請在轉帳帳號輸入您的身分證字號加 000，金額 1 元。」", "小林照做，畫面跳出「轉帳失敗」。", "專員說：「您看，錢根本轉不出去吧？」小林鬆了一口氣。"],
+    q: "專員為什麼要故意讓小林看到「轉帳失敗」？",
+    opts: [["因為他真的想保護小林的錢",0], ["先讓小林覺得「很安全」、相信他，下一步才真正下手",1], ["因為銀行系統要測試",0]],
+    lesson: "這叫「先建立信任」。壞人會先做一件看起來沒事的事，讓你放下戒心，下一步才是真正的陷阱。對方越說「放心、很安全」，越要小心。"
+  },
+  {
+    chapter: "一張條碼照片", who: "📸", title: "付款碼＝錢",
+    scenes: ["專員說：「請打開行動支付的條碼，翻拍或截圖傳給客服，掃描核對後就把錢退給您。一分鐘內要傳喔！」", "小林只找到「付款碼」。他想：「反正沒給密碼，只是一張圖片。」就拍了傳過去。", "十秒後，手機跳出通知：被扣了 20,000 元，又被扣了 5,000 元！"],
+    q: "為什麼小林只傳了一張「付款碼」的照片，錢就被扣走了？",
+    opts: [["因為照片裡藏了病毒",0], ["付款碼就像現金，別人拿去一掃就能付錢，不用密碼",1], ["因為他忘記關手機",0]],
+    lesson: "付款碼是「拿來付錢」的，誰拿到都可以去店裡刷掉你的錢，而且不用密碼。付款碼、信用卡、點數序號，都跟錢一樣，絕對不能拍給別人。要你「一分鐘內」完成，是不讓你有時間想。"
+  },
+  {
+    chapter: "錢被扣了，接下來呢？", who: "🆘", title: "連環套",
+    scenes: ["小林嚇壞了。專員急著說：「這是保護機制！快打開您其他銀行的 APP，不然那些錢也會被扣光！」", "小林正要照做時，經過門口的姊姊聽到了：「你被騙了啦！馬上掛掉，打 165！」", "165 的人告訴他：傳出去的付款碼就跟現金一樣，詐騙集團已經拿去超商刷掉了。"],
+    q: "發現錢被扣的那一刻，最正確的做法是什麼？",
+    opts: [["趕快照專員說的打開其他銀行 APP",0], ["立刻掛斷、停止操作，打 165 或報警，並聯絡銀行",1], ["再跟專員吵，叫他把錢還來",0]],
+    lesson: "壞人會趁你慌張時再騙一次，把其他帳戶的錢也騙走，這叫「連環套」。越慌越要停：掛斷、不操作、打 165、聯絡銀行。這次是姊姊一句話救了小林，所以覺得怪怪的，一定要馬上告訴家人！",
+    flags: ["嚇你「其他錢也會不見」", "要你打開更多 APP", "一直催你快一點"]
+  }
+]);
+
+/* ######################## 真實案例：fakepolice ######################## */
+/* 真實案例：假檢警心理操控（6 關）— 一位歌手姊姊被操控兩週 */
+QUIZ.add("news/fakepolice", [
+  {
+    chapter: "一通「政府」打來的電話", who: "📞", title: "你涉案了？",
+    scenes: ["一位唱歌的大姊姊，還幫警察寫過反詐騙歌曲。", "有一天她接到電話：「我們是政府的資安單位，你的號碼打了 216 通詐騙電話！現在幫你轉接刑事警察。」", "「警察」說她涉嫌賣個人資料，要她加 LINE、打開視訊做「線上筆錄」，電話裡還有對講機的聲音。"],
+    q: "「警察」要用 LINE 視訊幫你做筆錄，這是真的嗎？",
+    opts: [["有對講機的聲音，應該是真的",0], ["100% 是詐騙！警察不會用 LINE 聯絡你，也不會視訊做筆錄",1], ["只要看到制服就是真的",0]],
+    lesson: "台灣的警察、檢察官、法院，絕對不會用 LINE 聯絡民眾，也不會視訊做筆錄。正式的通知是「紙本公文」寄到家裡。聲音、制服都可以假裝。",
+    flags: ["突然說你涉案", "幫你轉接警察", "用 LINE 視訊做筆錄"]
+  },
+  {
+    chapter: "被關在旅館的 10 小時", who: "🏨", title: "孤立你",
+    scenes: ["「警察」說：「偵查不公開！為了保護你，馬上離開家，去附近的旅館開房間。」", "姊姊背著吉他衝進旅館，從下午 3 點講到半夜 1 點。", "對方還要她把所有工作和約會都取消。"],
+    q: "詐騙集團為什麼要她一個人去旅館、取消所有約會？",
+    opts: [["為了保護她的安全",0], ["要把她和家人朋友隔開，讓沒有人能提醒她",1], ["因為警察局太忙了",0]],
+    lesson: "詐騙集團最怕你身邊有人提醒你。讓你一個人待著、不跟別人見面，就是在「孤立」你。只要有人要你跟家人朋友斷聯，就是大大的危險訊號。"
+  },
+  {
+    chapter: "卡片真的不能用了！", who: "💳", title: "假凍結",
+    scenes: ["假隊長說：「法院已經凍結你所有帳戶了！不信你去 ATM 查。」還傳來一張「通緝書」照片。", "姊姊衝去 ATM，卡片真的不能用了！她從這一刻開始相信對方真的是警察。", "後來才知道，是詐騙集團用她的個資打去郵局，把她的卡片「掛失」了。"],
+    q: "卡片突然不能用，最好的確認方法是什麼？",
+    opts: [["相信「警察」說的，帳戶被法院凍結了",0], ["自己打給銀行或郵局的官方客服，問卡片為什麼不能用",1], ["去別台 ATM 一直試",0]],
+    lesson: "詐騙集團會「製造證據」讓你相信：假公文照片、冒名掛失你的卡片。帳戶有問題，就直接打給銀行官方客服問原因，不要聽對方的說法。"
+  },
+  {
+    chapter: "兩週的監控", who: "👁️", title: "不准說、要回報",
+    scenes: ["接下來兩週，假警察、假隊長、假檢察官輪流上陣。", "他們說：「這件事有洩密罪，不能告訴任何人，也不能上網查！講完電話要刪掉對話，筆記要撕碎沖進馬桶。」", "還要她每天回報 4 次：位置、在做什麼、等一下要做什麼，再加一張自拍。姊姊吃不下、睡不著，每天做惡夢。"],
+    q: "不准說、不准查、刪證據、一直回報，這些要求是為了什麼？",
+    opts: [["保護姊姊不被壞人找到",0], ["讓她害怕、孤單、沒辦法求救，只能乖乖聽話",1], ["警察辦案的正常程序",0]],
+    lesson: "不准告訴家人、不准上網查、刪掉證據、隨時回報位置，這些都是「控制」。不管是假警察，還是網路上的「男女朋友」，只要這樣要求你，都要馬上告訴信任的人。",
+    flags: ["不准告訴任何人", "不准上網查", "要你刪掉證據", "要你回報位置和自拍"]
+  },
+  {
+    chapter: "要她領現金", who: "💰", title: "派人來拿錢",
+    scenes: ["最後，假檢察官說：「把公司帳戶裡的錢全部領成現金。行員問的話，我們教你怎麼騙過他。」", "「領完後，會派兩位特助去你家拿錢。」", "對方還說：「會不會是你的歌迷偷了你的個資？」姊姊心裡突然警鈴大作。"],
+    q: "哪一件事最能確定這是詐騙？",
+    opts: [["對方講話很兇",0], ["要她領現金、教她騙行員、派陌生人來家裡拿錢",1], ["對方問了歌迷的事",0]],
+    lesson: "司法單位查帳戶用的是銀行的系統，絕對不會叫你領現金、教你說謊，更不會派人到家裡收錢。來拿錢的「特助」，就是詐騙集團的車手。"
+  },
+  {
+    chapter: "自己查、自己打", who: "🛡️", title: "查無此人",
+    scenes: ["姊姊偷偷按下錄音筆，上網搜尋那兩個警察的名字，再找藉口掛掉視訊。", "她自己查到真正警察單位的電話打過去，對方說：「我們沒有這兩個人！這兩個名字我今天已經聽到好多次了，你快打 165！」", "姊姊打給信任的朋友，哭得像個孩子。還好最後錢沒有被騙走。"],
+    q: "懷疑是假警察時，最好的確認方法是什麼？",
+    opts: [["在 LINE 裡問他「你是真的嗎？」",0], ["掛斷，自己查單位的官方電話打過去問，或打 165，並告訴信任的人",1], ["打對方給你的電話號碼確認",0]],
+    lesson: "對方給的電話和名字都不能信，詐騙集團甚至會冒用真警察的名字。一定要自己查官方電話打過去，或打 165。連懂防詐的大人都差點被騙，所以覺得怪，就一定要說出來！"
+  }
+]);
+
+
+/* ######################## 小安的故事：第 2 集 阿韋叔叔的快錢（改編自真實新聞） ######################## */
+QUIZ.add("story/ep2", [
+  {
+    chapter: "第 1 章　開 BMW 的朋友", who: "🚗", title: "突然變有錢", src: true,
+    scenes: ["過年時，小安看到阿韋叔叔愁眉苦臉。媽媽說，叔叔的店倒了，欠了很多錢。", "這時，叔叔一個以前很窮、連 5,000 元都要跟他借的朋友，竟然開著一台很貴的 BMW 出現，手上還拿著一大疊現金。", "朋友說：「我帶你賺快錢！」"],
+    q: "以前很窮的人突然變得很有錢，還找你「一起賺快錢」，要怎麼想？",
+    opts: [["好厲害，跟著他一定能賺錢",0], ["突然暴富又找人賺快錢，要特別小心，可能是違法的事",1], ["先拿一點錢再說",0]],
+    lesson: "錢不會突然從天上掉下來。一個人突然變得很有錢，又急著拉別人「一起賺」，很可能做的是違法的事，或是想找人幫他背黑鍋。"
+  },
+  {
+    chapter: "第 2 章　叔叔的拒絕", who: "🙅", title: "帳戶不能借",
+    scenes: ["朋友想用叔叔的銀行帳戶。", "叔叔一開始很清醒：「把銀行戶頭借給別人洗錢會被抓，政府都有宣導，我才不幹！」"],
+    q: "叔叔一開始拒絕借出銀行帳戶，他做得對嗎？",
+    opts: [["不對，朋友之間應該互相幫忙",0], ["對！銀行帳戶不能借給別人用，會變成詐騙的工具",1], ["要看朋友給多少錢",0]],
+    lesson: "銀行帳戶、提款卡、存摺都不能借給別人。詐騙集團最需要別人的帳戶來收被騙的錢。小朋友也一樣，爸媽的帳戶資料絕對不能給別人。"
+  },
+  {
+    chapter: "第 3 章　「銀貨兩清」的話術", who: "🗣️", title: "自己操作就沒事？",
+    scenes: ["朋友笑著晃了晃手上的現金說：", "「把戶頭交給別人才違法啦！你人就在旁邊，自己拿手機操作、買賣虛擬貨幣，這叫『銀貨兩清』。你只是個賣幣的，哪裡違法？」"],
+    q: "帳戶一直在自己身上、自己操作，就一定不違法嗎？",
+    opts: [["對，帳戶沒交出去就沒事",0], ["不對！只要帳戶收了來路不明的錢，再幫忙轉出去，就是在幫忙洗錢",1], ["只要用虛擬貨幣就沒事",0]],
+    lesson: "這是詐騙集團最常用的騙人說法。不管是轉帳、領現金還是買虛擬貨幣，只要你幫忙把「來路不明的錢」轉出去，在法律上就是幫忙洗錢的共犯。"
+  },
+  {
+    chapter: "第 4 章　太缺錢的時候", who: "😰", title: "為什麼會相信",
+    scenes: ["叔叔每天都在煩惱怎麼還債。", "看著朋友手上的一大疊錢，他心想：「好像真的不違法……」", "叔叔答應了。"],
+    q: "叔叔明明知道借帳戶會被抓，為什麼最後還是相信了？",
+    opts: [["因為朋友說的是對的",0], ["因為太缺錢的時候，人很容易相信「快錢」，詐騙集團專找這種時候下手",1], ["因為 BMW 很帥",0]],
+    lesson: "很缺錢、很寂寞、很害怕的時候，人最容易被騙。詐騙集團就是專挑這種時候出現。遇到困難時，要找家人商量，不要找「快錢」。"
+  },
+  {
+    chapter: "第 5 章　錢從哪裡來？", who: "🔄", title: "洗錢的流程",
+    scenes: ["接下來，常常有陌生人匯錢進叔叔的帳戶。", "叔叔收到錢，就買虛擬貨幣轉給朋友指定的地方。他以為自己只是在「賣幣」。"],
+    diagram: [{i:"🙍",t:"被騙的人",s:"以為在付錢買東西或投資"},{i:"🧔",t:"阿韋叔叔的帳戶",s:"收到錢，買虛擬貨幣轉出去"},{i:"😈",t:"詐騙集團",s:"拿到很難追查的虛擬貨幣"}],
+    q: "匯進叔叔帳戶的那些錢，其實是誰的？",
+    opts: [["叔叔賣幣賺來的",0], ["被詐騙的人的錢",1], ["朋友借給叔叔的",0]],
+    lesson: "那些錢是別人被騙的血汗錢。詐騙集團叫被害人把錢匯給叔叔，叔叔再換成虛擬貨幣交出去，錢就很難追回來了。這就叫「洗錢」。"
+  },
+  {
+    chapter: "第 6 章　朋友消失了", who: "🚨", title: "變成警示帳戶",
+    scenes: ["有一天，叔叔的網路銀行突然登不進去，帳戶變成了「警示帳戶」。", "他打給那個開 BMW 的朋友，電話再也打不通了。"],
+    q: "為什麼朋友突然消失了？",
+    opts: [["朋友剛好在忙",0], ["詐騙集團拿到錢就跑，讓叔叔留下來當替死鬼",1], ["朋友去幫叔叔解決問題了",0]],
+    lesson: "詐騙集團願意分錢給你，是因為需要你幫他們承擔被抓的風險。出事的時候，他們一定先跑，留下你一個人面對警察和法院。"
+  },
+  {
+    chapter: "第 7 章　6 個法庭", who: "⚖️", title: "說「我只是賣幣」有用嗎",
+    scenes: ["一共有 6 個被害人把錢匯進叔叔的帳戶，所以叔叔要做 6 次筆錄、上 6 次法庭。", "叔叔在法庭上說：「我們是銀貨兩清，我只是賣幣的！」法官不相信。", "官司一路打到最高法院，光是律師費就花了 30 萬元。"],
+    q: "叔叔說「我只是賣幣」，為什麼法官不相信？",
+    opts: [["因為法官不懂虛擬貨幣",0], ["因為他的帳戶確實收了被騙的錢又轉出去，法律上就是幫助詐騙和洗錢",1], ["因為叔叔的律師不夠好",0]],
+    lesson: "朋友教的那套說法，在法庭上一點用都沒有。律師告訴叔叔：「在法律上，你就是幫助詐欺和洗錢的共犯。」"
+  },
+  {
+    chapter: "第 8 章　付出的代價", who: "💔", title: "生活全毀了",
+    scenes: ["叔叔家裡還有生病的爺爺要照顧，他不能被關。只好認罪，去找每一個被害人道歉、賠錢。", "每個月賺的錢，都要先拿去賠償。他的信用卡被停掉、銀行帳戶被凍結，身上有了案底，連好的工作都找不到。", "當初賺的錢，連律師費的零頭都不夠。"],
+    q: "叔叔「賺快錢」，最後的結果是什麼？",
+    opts: [["賺了很多錢，很划算",0], ["賺的錢根本不夠賠，還被凍結帳戶、有案底，生活全毀了",1], ["只要認錯就沒事了",0]],
+    lesson: "「快錢」的代價非常大：要賠錢、付律師費、帳戶被凍結、找不到工作，還會讓家人一起受苦。沒有任何快錢值得拿一輩子去換。"
+  },
+  {
+    chapter: "第 9 章　小安也遇到了", who: "🎮", title: "幫忙收點數",
+    scenes: ["過了幾天，小安在遊戲裡遇到一個網友：", "「我有朋友要轉點數給我，但我帳號被鎖了。可以先轉到你的帳號，你再轉給我嗎？幫忙一次給你 100 元點數喔！」"],
+    q: "網友請小安「幫忙收點數再轉給他」，還說會給獎勵，該怎麼做？",
+    opts: [["只是幫個忙，還有獎勵，好啊",0], ["拒絕，並告訴爸媽！這跟阿韋叔叔幫忙收錢轉錢是一樣的陷阱",1], ["收到點數先自己留著",0]],
+    lesson: "幫陌生人「收東西、再轉出去」，不管是錢還是點數，都可能是在幫壞人轉移騙來的東西。出事的時候，被找上的會是你。"
+  },
+  {
+    chapter: "第 10 章　沒有無風險的快錢", who: "🛡️", title: "記住這句話",
+    scenes: ["小安把這件事告訴爸爸。爸爸說：「你做得很好！叔叔就是因為相信了『輕鬆賺錢』，才吃了這麼大的苦。」", "爸爸教小安一句話，要她一輩子記住。"],
+    q: "聽到「幫忙過個水就能抽成」「代收代付很輕鬆」，要怎麼想？",
+    opts: [["輕鬆賺錢，機會難得",0], ["100% 是詐騙！他們分錢給你，就是要你幫他們承擔被抓、被關、賠錢的風險",1], ["只要不是自己騙人就沒關係",0]],
+    lesson: "沒有「無風險的快錢」。帳戶不借、錢不幫人收、東西不幫人轉。有人說可以輕鬆賺錢，就先問爸媽！"
+  }
+]);
+
+/* ######################## 真實案例：假幣商・真洗錢 ######################## */
+QUIZ.add("news/coin", [
+  {
+    chapter: "開 BMW 的窮朋友", who: "🚗", title: "合法的快錢？",
+    scenes: ["四年前，阿韋的店倒了，背了一身債。", "一個以前連 5,000 元都要跟他借的朋友，突然開著百萬 BMW、拿著 200 多萬現金出現，說要帶他「賺快錢」。", "阿韋一開始拒絕：「把戶頭借人洗錢會被抓，我才不幹！」"],
+    q: "朋友突然很有錢，還要帶你賺快錢，最該怎麼想？",
+    opts: [["他一定是找到好門路了",0], ["突然暴富又拉人賺快錢，很可能是違法的事",1], ["先聽聽看怎麼賺再說",0]],
+    lesson: "詐騙集團常常找身邊有經濟困難的人下手，用「快錢」當誘餌。看到別人突然很有錢、急著拉你一起賺，就要提高警覺。"
+  },
+  {
+    chapter: "完美的話術", who: "🗣️", title: "銀貨兩清",
+    scenes: ["朋友說：「把戶頭交給別人才違法。你人就在旁邊，自己拿手機買賣虛擬貨幣，這叫『銀貨兩清』，你只是幣商，哪裡違法？」", "極度缺錢的阿韋，信了。"],
+    q: "帳戶自己拿著、自己操作，就不算洗錢嗎？",
+    opts: [["對，戶頭沒交出去就不算",0], ["錯！只要收了來路不明的錢、再幫忙轉出去，就是洗錢的共犯",1], ["用虛擬貨幣就查不到，所以沒事",0]],
+    lesson: "不管是轉帳、領現金還是買虛擬貨幣，只要你的帳戶「收了來路不明的錢，再幫忙轉出去」，在法律上就是洗錢的共犯。",
+    flags: ["說「這不違法」", "輕鬆就能賺錢", "需要用你的帳戶"]
+  },
+  {
+    chapter: "洗錢的最後一層", who: "🔄", title: "誰是替死鬼",
+    scenes: ["有人匯錢進阿韋的帳戶，他就買虛擬貨幣轉出去。帳戶一直在他身上，他也沒有騙過任何人。", "直到有一天，帳戶變成警示帳戶，開 BMW 的朋友也消失了。"],
+    diagram: [{i:"🙍",t:"被害人",s:"被騙，把錢匯給阿韋"},{i:"🧔",t:"阿韋",s:"把錢換成虛擬貨幣轉出去"},{i:"😈",t:"詐騙集團",s:"拿到很難追的虛擬貨幣，消失"}],
+    q: "在這整件事裡，阿韋扮演什麼角色？",
+    opts: [["正常做生意的幣商",0], ["詐騙集團洗錢的最後一層，也是替死鬼",1], ["被害人",0]],
+    lesson: "詐騙集團把騙來的錢經過阿韋，變成無法追查的虛擬貨幣。最後所有的錢都停在阿韋的帳戶，警察只找得到他。"
+  },
+  {
+    chapter: "6 個法庭、30 萬律師費", who: "⚖️", title: "代價",
+    scenes: ["6 個被害人，代表 6 份筆錄、6 個法庭。阿韋用「銀貨兩清」辯解，法官不買單，律師費花了 30 萬。", "為了照顧重病的爸爸，他只能認罪換緩刑，每個月的收入都要先拿去賠償，只要中斷賠償就會被關。", "信用卡被停、帳戶被凍結，連良民證都申請不到，找不到工作。"],
+    q: "從阿韋的遭遇，我們學到什麼？",
+    opts: [["下次找更好的律師就好",0], ["幫忙收錢轉錢賺的「快錢」，代價是賠錢、案底和整個人生",1], ["只要沒親自騙人就不會有事",0]],
+    lesson: "當初賺的錢連律師費的零頭都不夠，換來的卻是信用破產、帳戶凍結、找不到工作。這就是「社會性死亡」。"
+  },
+  {
+    chapter: "看穿陷阱", who: "🛡️", title: "危險關鍵字",
+    scenes: ["詐騙集團比你更懂法律漏洞。他們願意分錢給你，就是需要你幫他們承擔被抓、被關、賠錢的風險。"],
+    q: "聽到哪一句話，就要知道是詐騙？",
+    opts: [["「這份工作要面試」",0], ["「幫忙過個水就能抽成」「代收代付很輕鬆」",1], ["「請先問問你的家人」",0]],
+    lesson: "「幫忙過水」「代收代付」「借帳戶就有錢」「買賣虛擬貨幣很輕鬆」，只要聽到這些，100% 是詐騙。如果真的要賣虛擬貨幣，絕對不能收「不是買家本人」匯來的錢。"
+  }
+]);
+
+</script>
+<!-- ================= 題目區結束 ================= -->
+<script>
+/* =========================================================
+   防詐小偵探：程式（一般不需要修改，題目都在 data/ 資料夾）
+   ========================================================= */
+const M = window.QUIZ_MANIFEST;
+const MODES = M.modes;
+const app = document.getElementById('app');
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let S = {mode:null, idx:0, res:[], cur:null, token:0, list:[], ver:''};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function linkify(s){return esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="lk">$1</span>')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function modeInfo(k){return MODES.find(m=>m.key===k)}
+
+/* 載入題目檔（只在需要時載入） */
+const loading = {};
+function load(path){
+  if(QUIZ.data[path]) return Promise.resolve(QUIZ.data[path]);
+  if(loading[path]) return loading[path];
+  loading[path] = new Promise((resolve, reject)=>{
+    const sc = document.createElement('script');
+    sc.src = 'data/' + path + '.js?v=' + encodeURIComponent(M.updated);
+    sc.onload = () => QUIZ.data[path] ? resolve(QUIZ.data[path]) : reject();
+    sc.onerror = () => { delete loading[path]; reject(); };
+    document.head.appendChild(sc);
+  });
+  return loading[path];
+}
+
+function pickLineSet(){
+  const last = store.get('fz_lineset');
+  let pool = M.line.filter(x=>x.id!==last);
+  if(!pool.length) pool = M.line;
+  const set = pool[Math.floor(Math.random()*pool.length)];
+  store.set('fz_lineset', set.id);
+  return set;
+}
+
+function bestOf(k){
+  const b = (store.get('fz_best2')||{})[k];
+  return b && typeof b==='object' ? b : null;
+}
+
+function home(){
+  S.token++;
+  app.innerHTML = `
+  <div class="hero"><img class="logo" src="data:image/jpeg;base64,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" alt="防詐小偵探熊"><h1>防詐小偵探</h1><p>每個關卡全部答對，就能拿到偵探徽章！</p></div>
+  ${MODES.map(m=>{
+    const b = bestOf(m.key);
+    const multi = m.key==='news'||m.key==='story';
+    const mark = b ? `<span class="medal">${b.s===b.t?'🏅 已過關':(multi?'已過關 '+b.s+'/'+b.t:'最佳 '+b.s+'/'+b.t)}</span>` : '';
+    const extra = m.key==='line' ? `<small class="sub">共 ${M.line.length} 組題目，每次隨機抽一組</small>` : (m.key==='news' ? `<small class="sub">共 ${M.news.length} 個案例，每個案例各自闖關</small>` : (m.key==='story' ? `<small class="sub">共 ${M.story.length} 集，每集各自闖關</small>` : ''));
+    return `<button class="mode" style="--c:${m.color};--b:${m.btn||m.color}" onclick="start('${m.key}')">${mark}
+      <span class="mi">${m.icon}</span><span class="mt"><b>${m.name}</b><small>${m.desc}</small>${extra}</span>
+      <span class="pill">${b&&b.s===b.t?'再玩':'開始'} <span class="tri">▶</span></span></button>`;
+  }).join('')}
+  <p class="upd">題目更新：${esc(M.updated)}</p>`;
+  window.scrollTo(0,0);
+}
+
+function picker(k){
+  S.token++; S.mode=k;
+  const m = modeInfo(k);
+  app.innerHTML = `<div class="top"><button class="back" onclick="home()" aria-label="回首頁">‹</button>
+    <div class="tt"><b>${m.icon} ${m.name}</b><small>${k==='story'?'選一集開始':'選一個案例開始闖關'}</small></div></div>
+    ${M[k].map(c=>{
+      const b = bestOf(k+'/'+c.id);
+      const mark = b ? `<span class="medal">${b.s===b.t?'🏅 已過關':'最佳 '+b.s+'/'+b.t}</span>` : '';
+      return `<button class="mode" style="--c:${m.color};--b:${m.btn||m.color}" onclick="start('${k}','${c.id}')">${mark}
+        <span class="mi">${c.icon}</span><span class="mt"><b>${esc(c.name)}</b><small>${esc(c.desc)}</small></span>
+        <span class="pill">${b&&b.s===b.t?'再玩':'開始'} <span class="tri">▶</span></span></button>`;
+    }).join('')}`;
+  window.scrollTo(0,0);
+}
+function newsPicker(){ picker('news'); }
+
+function start(k, caseId){
+  if((k==='news'||k==='story') && !caseId){ picker(k); return; }
+  const tok = S.token + 1;
+  S = {mode:k, idx:0, res:[], cur:null, token:tok, list:[], ver:'', key:k, caseId:caseId||''};
+  let path = k;
+  if(k==='line'){ const set = pickLineSet(); path = 'line/' + set.id; S.ver = set.name; }
+  if(k==='news'||k==='story'){ const c = M[k].find(x=>x.id===caseId); path = k + '/' + caseId; S.ver = c ? c.name : ''; S.key = path; }
+  app.innerHTML = `<div class="res"><div class="em">⏳</div><p>題目載入中……</p></div>`;
+  load(path).then(list=>{
+    if(S.token!==tok) return;
+    S.list = list; level();
+  }).catch(()=>{
+    if(S.token!==tok) return;
+    app.innerHTML = `<div class="res"><div class="em">😵</div><h2>題目載入失敗</h2><p>請檢查網路後再試一次</p>
+      <button class="go" onclick="start('${k}','${caseId||''}')">再試一次</button><button class="go alt" onclick="home()">回首頁</button></div>`;
+  });
+}
+
+function header(){
+  const list = S.list, m = modeInfo(S.mode), lv = list[S.idx];
+  const dots = list.map((_,i)=>`<i class="${i<S.idx?(S.res[i]?'ok':'bad'):(i===S.idx?'cur':'')}"></i>`).join('');
+  const back = (S.mode==='news'||S.mode==='story') ? `picker('${S.mode}')` : 'home()';
+  return `<div class="top"><button class="back" onclick="${back}" aria-label="返回">‹</button>
+    <div class="tt"><b>${m.icon} ${m.name}</b><small>${S.ver?esc(S.ver)+'・':''}第 ${S.idx+1} / ${list.length} 關　${esc(lv.title||'')}</small></div></div>
+    <div class="dots">${dots}</div>`;
+}
+
+function level(){
+  const tok = ++S.token;
+  const lv = S.list[S.idx];
+  S.cur = shuffle(lv.opts);
+  let body = '';
+  if(S.mode==='line'){
+    body = `<div class="phone"><div class="lbar"><span>‹</span><b>${esc(lv.name)}<small>${esc(lv.sub||'')}</small></b><span>☰</span></div><div class="chat" id="chat"></div></div><div id="ask"></div>`;
+  } else if(S.mode==='sms'){
+    body = `<div style="height:4px"></div><span class="tag">${esc(lv.tag||'')}</span>${cardHTML(lv.card)}<p class="note">⚠️ 這是練習用的假訊息</p><div id="ask"></div>`;
+  } else {
+    const dia = lv.diagram ? `<div class="dia">${lv.diagram.map((d,i)=>`${i?'<div class="arr">⬇</div>':''}<div class="node"><span>${d.i}</span><div><b>${esc(d.t)}</b><small>${esc(d.s)}</small></div></div>`).join('')}</div>` : '';
+    const src = (S.mode==='news'||lv.src) ? '<p class="src">📰 改編自真實新聞</p>' : '';
+    body = `<div class="story"><div class="who">${lv.who||'📖'}</div><div class="chap">${esc(lv.chapter||'')}</div>${(lv.scenes||[]).map((p,i)=>`<p style="animation-delay:${i*.25}s">${esc(p)}</p>`).join('')}${dia}${src}</div><div id="ask"></div>`;
+  }
+  app.innerHTML = header() + body;
+  window.scrollTo(0,0);
+  if(S.mode==='line') playChat(lv, tok); else showAsk(lv);
+}
+
+function cardHTML(c){
+  if(c.type==='sms'){
+    return `<div class="sms"><div class="from">簡訊<b>${esc(c.from)}</b></div><div class="time">${esc(c.time||'')}</div><div class="bub">${linkify(c.text)}</div></div>`;
+  }
+  return `<div class="mail"><div class="mh"><div class="subj">${esc(c.subject)}</div>
+    <div class="snd"><div class="av">✉️</div><div><b>${esc(c.name)}</b><small>&lt;${esc(c.addr)}&gt;</small></div></div></div>
+    <div class="mb">${c.body.map(p=>`<p>${linkify(p)}</p>`).join('')}
+    ${c.button?`<span class="btn">${esc(c.button)}</span>`:''}
+    ${c.attach?`<div class="att">📎 ${esc(c.attach)}</div>`:''}</div></div>`;
+}
+
+function msgHTML(m, lv){
+  const av = `<div class="av">${lv.av||'👤'}</div>`;
+  if(typeof m==='string') return `<div class="msg">${av}<div class="bb">${esc(m)}</div></div>`;
+  if(m.sys) return `<div class="sysmsg">${esc(m.sys)}</div>`;
+  if(m.me) return `<div class="msg me"><div class="bb">${esc(m.me)}</div></div>`;
+  if(m.link) return `<div class="msg">${av}<div class="bb"><span class="lk">${esc(m.link)}</span></div></div>`;
+  if(m.img) return `<div class="msg">${av}<div class="bb img"><div class="pic">${m.img}</div><div class="cap">${esc(m.cap||'')}</div></div></div>`;
+  return '';
+}
+
+function playChat(lv, tok){
+  const chat = document.getElementById('chat');
+  let i = 0;
+  const step = () => {
+    if(tok!==S.token) return;
+    if(i>=lv.msgs.length){ showAsk(lv); return; }
+    const m = lv.msgs[i];
+    const quick = typeof m==='object' && (m.me || m.sys);
+    let typing = null;
+    if(!quick){
+      typing = document.createElement('div');
+      typing.className='msg';
+      typing.innerHTML=`<div class="av">${lv.av||'👤'}</div><div class="bb"><span class="typing"><i></i><i></i><i></i></span></div>`;
+      chat.appendChild(typing);
+    }
+    setTimeout(()=>{
+      if(tok!==S.token) return;
+      if(typing) typing.remove();
+      chat.insertAdjacentHTML('beforeend', msgHTML(m, lv));
+      i++;
+      setTimeout(step, 450);
+    }, quick?300:800);
+  };
+  step();
+}
+
+function showAsk(lv){
+  const box = document.getElementById('ask');
+  const keys = ['A','B','C','D'];
+  box.innerHTML = `<div class="q">🤔 ${esc(lv.q)}</div><div class="opts">${S.cur.map((o,i)=>`<button class="opt" style="animation-delay:${i*.08}s" onclick="answer(${i})"><span class="k">${keys[i]}</span>${esc(o[0])}</button>`).join('')}</div><div id="fb"></div>`;
+  if(S.mode==='line') box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function answer(i){
+  const lv = S.list[S.idx];
+  const ok = !!S.cur[i][1];
+  S.res[S.idx] = ok;
+  document.querySelectorAll('.opt').forEach((b,j)=>{ b.disabled=true; if(S.cur[j][1]) b.classList.add('right'); else if(j===i) b.classList.add('wrong'); });
+  const right = S.cur.find(o=>o[1]);
+  const last = S.idx === S.list.length-1;
+  const flags = lv.flags ? `<div class="flags"><b>🚩 危險訊號</b><ul>${lv.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>` : '';
+  const fb = document.getElementById('fb');
+  fb.innerHTML = `<div class="fb ${ok?'good':'bad'}">
+    <div class="big">${ok?'✅ 答對了！':'❌ 差一點！'}</div>
+    ${ok?'':`<p>正確做法：<b>${esc(right[0])}</b></p>`}
+    <p>${esc(lv.lesson)}</p>${flags}
+    <button class="go" onclick="next()">${last?'看闖關結果 🏁':'下一關 →'}</button></div>`;
+  setTimeout(()=>fb.scrollIntoView({behavior:'smooth', block:'center'}), 50);
+}
+
+function next(){
+  S.idx++;
+  if(S.idx >= S.list.length) result(); else level();
+}
+
+function result(){
+  S.token++;
+  const list = S.list, m = modeInfo(S.mode);
+  const score = S.res.filter(Boolean).length, total = list.length, pass = score===total;
+  const all = store.get('fz_best2') || {};
+  const prev = all[S.key];
+  if(!prev || score/total > prev.s/prev.t) { all[S.key] = {s:score, t:total}; store.set('fz_best2', all); }
+  if(S.mode==='news'||S.mode==='story'){ const L = M[S.mode]; const done = L.filter(c=>{const b=all[S.mode+'/'+c.id];return b&&b.s===b.t}).length;
+    all[S.mode] = {s:done, t:L.length}; store.set('fz_best2', all); }
+  const wrong = list.map((lv,i)=>S.res[i]?null:`第 ${i+1} 關：${esc(lv.title||lv.q)}`).filter(Boolean);
+  app.innerHTML = `<div class="res">
+    ${pass?'<img class="bear" src="data:image/jpeg;base64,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" alt="">':'<div class="em">💪</div>'}
+    <h2>${pass?'闖關成功！':'還差一點點！'}</h2>
+    <div class="sc">${score} / ${total}</div>
+    <p>${pass?`你是「${m.name}${S.ver?'・'+esc(S.ver):''}」的防詐小偵探！🏅`:`要 ${total} 題全部答對才算闖關成功，再試一次吧！`}</p>
+    ${wrong.length?`<div class="wl"><b>再複習這幾關：</b><ul>${wrong.map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}
+    <button class="go" onclick="start('${S.mode}','${S.caseId}')">${pass?'再玩一次':'重新挑戰'}${S.mode==='line'?'（換一組題目）':''}</button>
+    ${S.mode==='news'?'<button class="go alt" onclick="picker(\'news\')">選別的案例</button>':''}${S.mode==='story'?'<button class="go alt" onclick="picker(\'story\')">選別的集數</button>':''}
+    <button class="go alt" onclick="home()">回首頁</button></div>`;
+  window.scrollTo(0,0);
+  if(pass) confetti();
+}
+
+function confetti(){
+  const c = document.createElement('div'); c.className='confetti';
+  const colors=['#ff8a3d','#06c755','#3d7bff','#ffcc00','#e5484d'];
+  for(let i=0;i<70;i++){
+    const p=document.createElement('i');
+    p.style.left=Math.random()*100+'%'; p.style.background=colors[i%5];
+    p.style.animationDuration=(2+Math.random()*2)+'s'; p.style.animationDelay=Math.random()*.8+'s';
+    c.appendChild(p);
+  }
+  document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+}
+
+home();
+</script>
+</body>
+</html>
