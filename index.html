@@ -228,7 +228,9 @@ window.QUIZ_MANIFEST = {
     {id:"invest",   name:"穩賺不賠"},
     {id:"gems",     name:"遊戲寶物"},
     {id:"prize",    name:"假中獎"},
-    {id:"fakepolice", name:"假檢警"}
+    {id:"fakepolice", name:"假檢警"},
+    {id:"mlm",      name:"直銷推銷"},
+    {id:"member",   name:"強迫加入會員"}
   ],
 
   /* 真實案例：先選案例，每個案例各自闖關 */
@@ -243,7 +245,11 @@ window.QUIZ_MANIFEST = {
   /* 小安的故事：先選集數，每集各自闖關 */
   story: [
     {id:"ep1", icon:"📱", name:"第 1 集：新平板與星星",   desc:"網路上的「好朋友」、愛情詐騙和驗證碼"},
-    {id:"ep2", icon:"💸", name:"第 2 集：阿韋叔叔的快錢", desc:"幫忙收錢、轉錢，真的不違法嗎？（改編自真實新聞）"}
+    {id:"ep2", icon:"💸", name:"第 2 集：阿韋叔叔的快錢", desc:"幫忙收錢、轉錢，真的不違法嗎？（改編自真實新聞）"},
+    {id:"ep3", icon:"🗳️", name:"第 3 集：選人不選黨",     desc:"選舉時的謠言、假影片、買票，還有怎麼看候選人"},
+    {id:"ep4", icon:"📏", name:"第 4 集：同一把尺",       desc:"自己支持的黨推出有汙點的人，還要投嗎？"},
+    {id:"ep5", icon:"🔺", name:"第 5 集：阿姨的發財夢",   desc:"老同學找阿姨加入直銷，說躺著就能月入 20 萬"},
+    {id:"ep6", icon:"🙅", name:"第 6 集：不讓我走的店",   desc:"免費體驗後被圍著推銷會員，該怎麼說不？"}
   ]
 };
 
@@ -1698,6 +1704,454 @@ QUIZ.add("news/coin", [
   }
 ]);
 
+
+/* ######################## 小安的故事：第 3 集 選人不選黨 ######################## */
+QUIZ.add("story/ep3", [
+  {
+    chapter: "第 1 章　我們家都投這一黨", who: "🗳️", title: "只看政黨？",
+    scenes: ["小安住的城市要選市長了，街上到處都是旗子和看板。", "家族聚餐時，舅舅大聲說：「我們家一直都投太陽黨，這次當然也投太陽黨的候選人！」", "小安好奇地問：「那候選人是誰？他做過什麼事？」舅舅愣了一下：「這不重要啦，是太陽黨的就好。」"],
+    q: "只因為「是某一黨的」就投給他，這樣好嗎？",
+    opts: [["好，家裡一直投哪一黨就投哪一黨",0], ["不好，每一位候選人都要看他自己做過什麼、說過什麼",1], ["看哪一黨的旗子比較多就投哪一黨",0]],
+    lesson: "政黨可以當作參考，但真正要做事的是「人」。同一個黨裡也有好的人、不好的人。投票前要先認識候選人本人，這叫「選人不選黨」。"
+  },
+  {
+    chapter: "第 2 章　怎麼比較候選人", who: "🔎", title: "要看什麼",
+    scenes: ["這次有兩位候選人：太陽黨的王先生，和月亮黨的林小姐。", "老師在課堂上說：「我們來當小偵探，比較看看兩位候選人吧！」"],
+    q: "比較候選人時，哪些事情最重要？",
+    opts: [["誰長得比較好看、廣告比較多",0], ["過去做過什麼事、說的政見做不做得到、是不是誠實守法",1], ["誰的支持者比較大聲",0]],
+    lesson: "看候選人要看「實際的紀錄」：以前當官或做事的成績、說話有沒有算話、有沒有違法。廣告和口號是包裝，紀錄才是真的。"
+  },
+  {
+    chapter: "第 3 章　舅舅支持的人出事了", who: "📰", title: "自己人有問題",
+    scenes: ["過了幾天，新聞報導：太陽黨的王先生以前當官時，被法院判定收了廠商的錢，讓有問題的工程通過。", "舅舅說：「那又怎樣，反正他是太陽黨的，我還是投他！」"],
+    q: "如果自己支持的那一黨，候選人有犯罪紀錄或傷害大家的利益，該怎麼想？",
+    opts: [["是自己支持的黨，就假裝沒看到",0], ["不管是哪一黨，候選人有犯罪或傷害大家的利益，都不應該因為黨就支持他",1], ["只要對手更糟就沒關係",0]],
+    lesson: "這是最重要的一課：對任何一黨都用同一把尺。不能因為是「自己人」就原諒，也不能因為是「對手」就亂罵。犯罪、說謊、拿大家的利益換自己的好處，不管是哪一黨都不行。"
+  },
+  {
+    chapter: "第 4 章　那一黨都是壞人？", who: "⚖️", title: "一黨全對全錯",
+    scenes: ["表哥說：「月亮黨的人全部都是壞人，太陽黨的人全部都是好人！」", "可是小安查資料發現，月亮黨的林小姐以前當議員時，幫學校爭取到了新的圖書館。"],
+    q: "「某一黨的人全部是好人、另一黨全部是壞人」，這種說法對嗎？",
+    opts: [["對，政黨決定一切",0], ["不對，每個人都要分開看，不能用一個標籤決定所有人",1], ["表哥說的應該沒錯",0]],
+    lesson: "把一大群人都貼上「好人」或「壞人」的標籤，很容易被騙，也會看不到真相。不管是哪一黨，都要看每個人實際做了什麼。"
+  },
+  {
+    chapter: "第 5 章　LINE 群組的謠言", who: "💬", title: "轉傳之前",
+    scenes: ["媽媽的 LINE 群組有人傳：「緊急！某候選人當選後要把全市的小學關掉一半！快轉傳！」", "訊息下面沒有寫是哪裡來的消息，只有一堆驚嘆號。"],
+    q: "看到這種「快轉傳」的選舉消息，該怎麼做？",
+    opts: [["好可怕，趕快轉傳給大家",0], ["先查證：看可信的新聞或官方資料，查不到就不轉傳",1], ["只轉傳給家人就好",0]],
+    lesson: "選舉時假消息特別多。沒有來源、一直叫你「快轉傳」、讓你很生氣或很害怕的訊息，都要先查證。可以查查看事實查核網站或可信的新聞。"
+  },
+  {
+    chapter: "第 6 章　會說話的假影片", who: "🎭", title: "AI 假影片",
+    scenes: ["網路上出現一支影片，林小姐好像在說：「我才不在乎老百姓！」", "可是她的嘴巴動作怪怪的，聲音也有點不自然。"],
+    q: "看到候選人說出很誇張的話的影片，該怎麼想？",
+    opts: [["影片不會騙人，一定是真的",0], ["現在 AI 可以做出假影片，要查有沒有可信的來源，不要馬上相信",1], ["看留言多的人怎麼說就好",0]],
+    lesson: "現在的 AI 可以做出很像真的「深偽影片」，讓人看起來說了他沒說過的話。越誇張、越讓你生氣的影片，越要查清楚再相信。"
+  },
+  {
+    chapter: "第 7 章　一票 500 元", who: "💵", title: "買票",
+    scenes: ["有人到阿嬤家，拿了一個紅包：「阿嬤，這 500 元給你，記得投 3 號喔！不要跟別人說。」", "阿嬤有點猶豫，看向小安。"],
+    q: "有人拿錢叫你投給某個人，該怎麼做？",
+    opts: [["收下，反正投給誰別人也不知道",0], ["不能收！這是「賄選」，給錢和收錢都違法，要告訴家人並檢舉",1], ["收下但投給別人",0]],
+    lesson: "用錢買票叫「賄選」，給錢的人和收錢的人都犯法。而且花錢買票的人，當選後很可能想把錢「賺回來」。遇到買票，要告訴家人，可以向警察或地檢署檢舉。"
+  },
+  {
+    chapter: "第 8 章　太好的政見", who: "🎁", title: "聽起來太棒了",
+    scenes: ["有一位候選人的廣告寫著：「我當選後，每個人每年發 10 萬元！稅也全部免除！」", "大家都說：「哇，好棒喔！」"],
+    q: "聽到「好到不像真的」的政見，該怎麼想？",
+    opts: [["好棒，一定要投他",0], ["想一想：錢從哪裡來？真的做得到嗎？跟詐騙說「保證賺錢」很像",1], ["政見越大方的人越好",0]],
+    lesson: "就像「保證穩賺不賠」的投資詐騙，聽起來太好的承諾也要冷靜想：錢從哪裡來？有沒有說清楚怎麼做到？以前說過的話有沒有做到？"
+  },
+  {
+    chapter: "第 9 章　一模一樣的留言", who: "🤖", title: "假帳號帶風向",
+    scenes: ["小安發現，有好幾十個帳號在不同的地方，貼出一字不差的留言。", "這些帳號都是最近才開的，大頭貼是風景照，也沒有朋友。"],
+    q: "很多新帳號一直貼一模一樣的內容，這可能是什麼？",
+    opts: [["代表大家的想法都一樣",0], ["可能是假帳號在「帶風向」，有時候甚至是國外的勢力想影響我們的選舉",1], ["是候選人的好朋友",0]],
+    lesson: "有人會用大量假帳號，讓你以為「大家都這樣想」。有些甚至是境外的勢力，想影響台灣的選舉。看到很多一樣的留言，不要被「人多」影響，要自己判斷。"
+  },
+  {
+    chapter: "第 10 章　小安的選舉筆記", who: "📝", title: "選人不選黨",
+    scenes: ["選舉那天，爸爸媽媽帶小安一起去投票所。小安還不能投票，但她把學到的事寫成了筆記。", "爸爸看了說：「這些方法，你長大以後每一次投票都用得上。」"],
+    q: "小安的選舉筆記，最重要的一句話是什麼？",
+    opts: [["家裡投哪一黨，我就投哪一黨",0], ["看人不看黨：看紀錄、查證消息、不收錢，不管哪一黨都用同一把尺",1], ["誰的廣告最多就投誰",0]],
+    lesson: "選人不選黨：認識候選人做過的事、查證消息、不轉傳謠言、拒絕買票。最重要的是，對每一黨都用同一把尺。投票是自己的決定，不讓任何人用錢、謠言或標籤替你決定。"
+  }
+]);
+
+
+/* ######################## 小安的故事：第 4 集 同一把尺 ######################## */
+QUIZ.add("story/ep4", [
+  {
+    chapter: "第 1 章　黨說「我們會處理」", who: "📢", title: "黨內處理？",
+    scenes: ["選舉又到了。這次，舅舅最支持的太陽黨，提名的議員候選人張先生被爆出以前收過廠商的錢。", "太陽黨發言人說：「這件事黨內會處理，請大家還是支持我們的候選人！」", "舅舅點點頭：「黨都這麼說了，就投吧。」"],
+    q: "政黨說「我們會處理，請繼續支持」，候選人的問題就不見了嗎？",
+    opts: [["黨都說會處理了，就沒問題",0], ["問題還在！要看候選人本人做了什麼，不能因為黨說沒事就相信",1], ["只要黨還推薦他，他就是好人",0]],
+    lesson: "政黨當然會想保護自己的候選人。但收錢、說謊這些事，不會因為黨說「會處理」就不見。選票是投給「這個人」，要看他本人的紀錄。"
+  },
+  {
+    chapter: "第 2 章　很會說話的人", who: "🎤", title: "口才 vs 紀錄",
+    scenes: ["張先生在台上講得很感人：「我最愛這座城市，我會為大家拚到底！」台下的人都在拍手。", "可是小安查到，他以前被法院判過貪污罪，還酒駕撞傷過人。"],
+    q: "候選人很會說話、很感人，但有犯罪紀錄，該怎麼看？",
+    opts: [["講得這麼好，一定是好人",0], ["說得好聽不等於做得好，犯罪紀錄比演講更能看出一個人",1], ["只要他道歉就沒關係",0]],
+    lesson: "會說話的人不一定是好人，詐騙集團也很會說話。要看他「做過什麼」：有沒有犯罪、有沒有傷害別人、說過的話有沒有做到。"
+  },
+  {
+    chapter: "第 3 章　「對方也一樣爛」", who: "🔁", title: "別人也做錯",
+    scenes: ["小安問舅舅：「張先生貪污過，你還要投他嗎？」", "舅舅說：「月亮黨也有人出事啊！大家都一樣，所以投我們的沒差。」"],
+    q: "「對方也有人做錯」，就代表自己支持的人沒有錯嗎？",
+    opts: [["對，大家都一樣，所以沒差",0], ["不對！別人做錯，不會讓這個人的錯消失；每一個都要分開看",1], ["誰做錯比較少，誰就是對的",0]],
+    lesson: "「他也一樣」是常見的轉移焦點。月亮黨的人做錯，月亮黨的人要負責；張先生做錯，張先生要負責。不能拿別人的錯來替自己人找藉口。"
+  },
+  {
+    chapter: "第 4 章　國外招待的旅行", who: "✈️", title: "損害國家利益",
+    scenes: ["新聞又報導：另一位候選人曾接受某個外國政府單位招待出國，回來後一直幫那個國家說話，還收了來路不明的錢。", "有人說：「他是我們支持的黨，一定有苦衷。」"],
+    q: "候選人收了外國勢力的好處，說話做事都對那個國家有利，該怎麼看？",
+    opts: [["是我們支持的黨，一定有苦衷",0], ["不管是哪一黨，拿外國勢力的好處、損害台灣利益，都不應該支持",1], ["只要他對我們這一區好就好",0]],
+    lesson: "民意代表是為了保護我們的利益而選出來的。如果他收了外國勢力的好處，替別的國家做事，不管是哪一黨，都不應該把票投給他。"
+  },
+  {
+    chapter: "第 5 章　監視器的合約", who: "📹", title: "我們的資料",
+    scenes: ["市政府要裝新的監視器。有位候選人說：「我們應該用最便宜的那家外國公司！」", "可是有專家提醒，那家公司可能會把影像和資料傳回別的國家。"],
+    q: "便宜的東西可能讓大家的資料被別人拿走，候選人該怎麼做才對？",
+    opts: [["越便宜越好，其他不用管",0], ["要先保護大家的資料和安全，不能只看便宜",1], ["只要他是我們支持的黨提的，就沒問題",0]],
+    lesson: "好的候選人要想到大家的安全和隱私。就像你不會把密碼交給陌生人，城市的資料也不能隨便交出去。看候選人時，也要看他的做法會不會讓大家的資料、安全有風險。"
+  },
+  {
+    chapter: "第 6 章　口號和行動", who: "🪧", title: "看行動不看口號",
+    scenes: ["有一位候選人的看板寫著大大的「最愛台灣、守護家園」。", "可是小安查到，他投票時，常常反對保護大家安全的法案。"],
+    q: "口號說一套、實際做一套，要相信哪一個？",
+    opts: [["相信看板上的口號",0], ["相信他實際做過的事和投票紀錄",1], ["相信看板最大的人",0]],
+    lesson: "口號誰都可以喊。要看他「真正做了什麼」：開會時投了什麼票、提了什麼法案、有沒有說到做到。行動比口號誠實。"
+  },
+  {
+    chapter: "第 7 章　自己的黨推了不好的人", who: "✋", title: "用選票說話",
+    scenes: ["舅舅終於開始猶豫：「我一直支持太陽黨，可是這次推出來的張先生真的有問題……我該怎麼辦？」"],
+    q: "自己支持的黨推出了有汙點的人，可以怎麼做？",
+    opts: [["還是投，不然對不起黨",0], ["不投給這個人，用選票告訴政黨：要推出更好的人",1], ["跟別人吵架，罵對方的黨",0]],
+    lesson: "支持一個政黨，不代表要支持它推出的每一個人。當你不投給有問題的人，政黨就會知道：下次要推出更好的候選人。選票是我們最有力量的聲音。"
+  },
+  {
+    chapter: "第 8 章　怎麼查候選人", who: "🔍", title: "去哪裡查",
+    scenes: ["小安想自己查候選人的紀錄，可是網路上的說法好多，有的說他很好，有的說他很壞。"],
+    q: "要查候選人真正的紀錄，哪一種方法最可靠？",
+    opts: [["看 LINE 群組裡大家轉傳的消息",0], ["看法院判決、政府公開的資料，和好幾家不同的新聞比對",1], ["只看自己喜歡的那一台新聞",0]],
+    lesson: "可靠的資料來自法院判決、政府公開的資料（例如議會的投票紀錄），而且要多看幾家不同立場的新聞互相比對。只看一個地方，很容易只看到一半。"
+  },
+  {
+    chapter: "第 9 章　家人吵架了", who: "🏠", title: "不同的想法",
+    scenes: ["吃飯時，舅舅和爸爸因為支持不同的黨，越講越大聲。", "小安很想幫忙，但不知道怎麼辦。"],
+    q: "家人支持的黨不一樣，最好的做法是什麼？",
+    opts: [["誰比較大聲誰就贏",0], ["尊重每個人的選擇，一起討論「事實」，而不是互相罵",1], ["以後都不要跟對方說話",0]],
+    lesson: "每個人都可以有自己的想法，投票也是秘密的。家人可以一起看候選人的紀錄、討論事實，但不用吵架。真正的敵人是說謊、貪污和傷害大家的人，不是家人。"
+  },
+  {
+    chapter: "第 10 章　同一把尺", who: "📏", title: "小安的決定",
+    scenes: ["選舉結束後，舅舅對小安說：「這次我沒有投張先生。我還是支持太陽黨，但我不能支持做錯事的人。」", "小安在筆記本上寫下一把大大的尺。"],
+    q: "這一集最重要的道理是什麼？",
+    opts: [["支持哪一黨，就要支持那一黨的每個人",0], ["對每一黨都用同一把尺：有犯罪、有汙點、損害大家利益的人，不管是哪一黨都不投",1], ["政治太複雜，不要管",0]],
+    lesson: "同一把尺：不管是自己喜歡的黨，還是不喜歡的黨，都用一樣的標準看。犯罪、說謊、拿外國好處、傷害大家利益的人，都不應該得到我們的票。這樣，每一個政黨才會努力推出更好的人。"
+  }
+]);
+
+
+/* ######################## 小安的故事：第 5 集 阿姨的發財夢（直銷推銷） ######################## */
+QUIZ.add("story/ep5", [
+  {
+    chapter: "第 1 章　好久不見的老同學", who: "☕", title: "突然很熱情",
+    scenes: ["小安的阿姨接到一通電話，是十幾年沒聯絡的老同學美玲。", "美玲超級熱情：「好想你喔！我們約出來喝咖啡，我有好東西要跟你分享！」"],
+    q: "很久沒聯絡的人突然很熱情地約你，還說「有好東西要分享」，該怎麼想？",
+    opts: [["一定是想我了，好感動",0], ["可以見面，但要留意對方是不是想推銷東西",1], ["馬上答應她任何事",0]],
+    lesson: "老朋友聯絡當然很好，但如果很久沒聯絡、突然很熱情，又說有「好東西」，常常是要推銷產品或拉你加入直銷。先保持一點小心。"
+  },
+  {
+    chapter: "第 2 章　熱鬧的說明會", who: "👏", title: "大家都成功了",
+    scenes: ["喝完咖啡，美玲帶阿姨去參加「事業說明會」。", "會場好熱鬧，台上的人說：「我以前很窮，加入一年就買了跑車！」台下大家一直鼓掌、尖叫。"],
+    q: "台上的人都說自己成功賺大錢，代表加入一定會成功嗎？",
+    opts: [["對，這麼多人都成功了",0], ["不一定！上台的人是特別挑過的，沒賺到錢的人不會上台",1], ["鼓掌越大聲越可信",0]],
+    lesson: "說明會只會讓「成功的人」上台，失敗的人你永遠看不到。熱鬧的氣氛、大家一起鼓掌，是讓你來不及冷靜想的方法。"
+  },
+  {
+    chapter: "第 3 章　不用上班也能月入 20 萬", who: "💰", title: "被動收入",
+    scenes: ["講師說：「只要加入我們，不用上班，躺著也能月入 20 萬！這叫被動收入！」"],
+    q: "「不用努力、躺著就能賺很多錢」，這種說法可信嗎？",
+    opts: [["可信，大家都說可以",0], ["不可信！好到不像真的事情，就要特別小心",1], ["先加入試試看就知道",0]],
+    lesson: "賺錢一定要付出努力，也一定有風險。「輕鬆賺大錢」「躺著賺」跟投資詐騙說的「穩賺不賠」很像，聽到就要冷靜。"
+  },
+  {
+    chapter: "第 4 章　先買 10 萬元的貨", who: "📦", title: "囤貨",
+    scenes: ["美玲說：「要加入，先買一套 10 萬元的產品，這樣才能當『金級會員』，以後賺更多！」", "阿姨看著一箱一箱的保健食品，心裡有點猶豫。"],
+    q: "加入前要先花一大筆錢買一堆產品，這代表什麼？",
+    opts: [["這是投資自己，很正常",0], ["很大的警訊！要你先花大錢囤貨，公司已經先賺到你的錢了",1], ["買越多等級越高，越划算",0]],
+    lesson: "正派的工作不會要你先花大錢。要你一開始就買一大堆產品「囤貨」、用等級吸引你買更多，就要小心，最後東西可能根本賣不掉。",
+    flags: ["加入要先花大錢", "一次買很多貨", "用等級吸引你"]
+  },
+  {
+    chapter: "第 5 章　拉越多人賺越多", who: "🔺", title: "拉人頭",
+    scenes: ["講師畫了一個大三角形：「你拉 3 個人加入，他們再各拉 3 個人……你在最上面，就能抽所有人的錢！」", "阿姨問：「那產品要賣給誰？」講師笑笑說：「重點是拉人啦！」"],
+    q: "如果賺錢主要靠「拉人加入」，而不是靠把產品賣給真正需要的人，這是什麼？",
+    opts: [["很聰明的賺錢方法",0], ["這很像「老鼠會」，主要靠拉人頭賺錢是違法的",1], ["只要產品是真的就沒關係",0]],
+    lesson: "在台灣，合法的傳銷要靠「賣產品」賺錢。如果主要是靠拉別人加入、收入會費來賺錢，就是俗稱的「老鼠會」，是違法的。最後一層的人一定會賠錢。"
+  },
+  {
+    chapter: "第 6 章　什麼病都能治？", who: "💊", title: "神奇產品",
+    scenes: ["美玲拿出一瓶保健食品：「這個超神奇！能治高血壓、糖尿病，連癌症都有效！吃了就不用看醫生了！」"],
+    q: "有人說某個產品什麼病都能治、可以不用看醫生，該怎麼想？",
+    opts: [["好厲害，要買給阿公吃",0], ["誇大療效是警訊！生病一定要看醫生，不能只靠保健食品",1], ["朋友推薦的應該沒錯",0]],
+    lesson: "食品和保健品不是藥，不能說可以治病。說「什麼病都能治」「不用看醫生」的，一定是誇大不實。家人生病，一定要聽醫生的。"
+  },
+  {
+    chapter: "第 7 章　大家都在躲阿姨", who: "😶", title: "朋友變少了",
+    scenes: ["阿姨還是加入了。她每天打電話給親戚朋友：「要不要一起賺錢？」「要不要買保健食品？」", "慢慢地，大家都不太接她的電話了，連家族聚會也有人不想來。"],
+    q: "為什麼大家開始躲阿姨？",
+    opts: [["因為大家都嫉妒她",0], ["因為一直被推銷、被拉加入，讓人很有壓力，友情也被消耗了",1], ["因為阿姨變有錢了",0]],
+    lesson: "直銷常常要你從身邊的親朋好友開始推銷。一直推銷，會讓朋友覺得被利用。友情和親情，比賺錢重要得多。"
+  },
+  {
+    chapter: "第 8 章　升級要再刷卡", who: "💳", title: "越陷越深",
+    scenes: ["阿姨還沒賺到錢，美玲又說：「只要再刷 20 萬升級成『鑽石會員』，就能一次賺回來！」", "阿姨想跟媽媽借錢，還想用信用卡分期。"],
+    q: "還沒賺到錢，又被叫去借錢、刷卡「升級」，該怎麼做？",
+    opts: [["再拚一次，就能賺回來",0], ["停下來！借錢、刷卡投入只會虧更多，要找家人商量",1], ["跟更多人借錢",0]],
+    lesson: "「再投一點就能賺回來」是最危險的想法，跟賭博很像。還沒賺到就叫你借錢、刷卡，只會越陷越深。這時候一定要停下來，跟家人商量。"
+  },
+  {
+    chapter: "第 9 章　「現在退出就是失敗者」", who: "🚪", title: "可以退出嗎",
+    scenes: ["阿姨想退出，美玲說：「你現在退出就前功盡棄，就是失敗者！而且買的貨都不能退！」", "媽媽陪阿姨一起查資料，打電話問消費者服務專線。"],
+    q: "被說「退出就是失敗者」「貨都不能退」，該怎麼做？",
+    opts: [["怕被笑，繼續待著",0], ["不用怕，問清楚自己的權利，可以打 1950 消費者服務專線或問公平會",1], ["把貨偷偷丟掉，假裝沒事",0]],
+    lesson: "退出不是失敗，及時停損是聰明的決定。台灣法律有保護參加傳銷的人，在一定條件下可以退出、退貨。不確定的時候，打 1950 消費者服務專線，或問公平交易委員會。"
+  },
+  {
+    chapter: "第 10 章　小安的筆記", who: "📝", title: "直銷警訊",
+    scenes: ["阿姨後來退出了，雖然虧了一些錢，但她說：「還好有家人陪我。」", "小安在筆記本上寫下「直銷推銷的警訊」。"],
+    q: "哪一組是直銷推銷最常見的警訊？",
+    opts: [["產品有說明書、可以慢慢考慮",0], ["輕鬆賺大錢、要先買很多貨、靠拉人頭、產品什麼病都能治",1], ["朋友說不用急、不買也沒關係",0]],
+    lesson: "記住四個警訊：①輕鬆賺大錢 ②先花大錢囤貨 ③主要靠拉人加入 ④產品說得太神奇。遇到這些，先停下來，跟家人商量！"
+  }
+]);
+
+/* ######################## 小安的故事：第 6 集 不讓我走的店（強迫加入會員） ######################## */
+QUIZ.add("story/ep6", [
+  {
+    chapter: "第 1 章　填問卷送禮物", who: "📋", title: "免費的小禮物",
+    scenes: ["週末，小安和媽媽在逛街。一位笑咪咪的大姊姊攔住她們：「填一下問卷就送面膜喔！只要寫名字、電話就好！」"],
+    q: "為了一個小禮物，在路邊填名字和電話，好嗎？",
+    opts: [["好啊，免費的不拿白不拿",0], ["要小心，個人資料可能被拿去一直推銷，甚至賣給別人",1], ["只要禮物夠好就填",0]],
+    lesson: "「免費小禮物」常常是推銷的第一步。給了電話，之後就可能一直接到推銷電話。個人資料比一個小禮物重要多了。"
+  },
+  {
+    chapter: "第 2 章　免費體驗", who: "💆", title: "進到店裡",
+    scenes: ["大姊姊說：「你們運氣真好，可以免費體驗一次美容課程！就在樓上，很快喔！」", "媽媽想說免費的，就帶小安上樓了。"],
+    q: "「免費體驗」最常見的目的是什麼？",
+    opts: [["店家真的很大方",0], ["讓你進到店裡，再推銷你買更貴的方案或會員",1], ["只是想交朋友",0]],
+    lesson: "免費體驗不一定是壞事，但要知道：店家通常是想在體驗後推銷你買東西。進去之前，先想好「我今天不會買任何東西」。"
+  },
+  {
+    chapter: "第 3 章　好多人圍過來", who: "👥", title: "被包圍",
+    scenes: ["體驗完，店員把門關上，三個人圍著媽媽：「你的皮膚問題很嚴重喔！一定要辦我們的會員，一年只要 8 萬！」", "小安覺得好不舒服，好像被關起來了。"],
+    q: "被好幾個人圍著推銷，覺得不舒服，可以怎麼做？",
+    opts: [["不好意思拒絕，只好買",0], ["清楚說「我不需要」，直接起身離開",1], ["等他們講完再說",0]],
+    lesson: "你有權利說「不」，也有權利隨時離開。被好幾個人圍住、關上門，是故意給你壓力。不用覺得不好意思，直接走就對了。"
+  },
+  {
+    chapter: "第 4 章　今天辦才有優惠", who: "⏰", title: "限時優惠",
+    scenes: ["店員說：「今天辦打 5 折！明天就恢復原價 16 萬了喔！」"],
+    q: "「今天決定才有優惠」，代表要馬上決定嗎？",
+    opts: [["對，不然就虧大了",0], ["不用！逼你馬上決定，是不讓你冷靜比較",1], ["先付訂金保留優惠",0]],
+    lesson: "「只有今天」「名額有限」跟詐騙的話術一模一樣，都是要你沒時間想。真正好的東西，明天回來也還在。"
+  },
+  {
+    chapter: "第 5 章　沒帶錢也沒關係", who: "💳", title: "分期付款",
+    scenes: ["媽媽說：「我今天沒帶那麼多錢。」", "店員馬上說：「沒關係！可以刷卡分 24 期，一天只要 110 元，比一杯飲料還便宜！」"],
+    q: "「一天只要 110 元」，這種說法有什麼問題？",
+    opts: [["真的很便宜，划算",0], ["把大數字拆成小數字，讓你忘記總共要花 8 萬元",1], ["分期付款就不用付全部的錢",0]],
+    lesson: "「一天只要幾十元」是常見的話術，把很大的金額切小，讓你覺得不貴。要算的是「總共要付多少錢」，再想想自己真的需要嗎。"
+  },
+  {
+    chapter: "第 6 章　你不愛自己嗎？", who: "😢", title: "情緒勒索",
+    scenes: ["媽媽還是搖頭。店員的臉色變了：「你連這點錢都不願意花在自己身上？你不愛自己嗎？這樣你的孩子也會覺得你很邋遢喔！」"],
+    q: "店員說「不買就是不愛自己、孩子會看不起你」，這是什麼？",
+    opts: [["店員是在關心媽媽",0], ["這是情緒勒索，故意讓人覺得內疚，好逼你買",1], ["說得有道理，應該買",0]],
+    lesson: "用「你不愛自己」「別人會看不起你」讓你難過、內疚，就是情緒勒索。不管是推銷、網友還是男女朋友，用這種方式逼你的，都不是為你好。"
+  },
+  {
+    chapter: "第 7 章　證件先拿過去", who: "🪪", title: "不讓我走",
+    scenes: ["店員說：「那你先把身分證給我登記一下，我們幫你保留優惠。」", "媽媽想拿回包包離開，店員擋在門口：「再坐一下嘛，還沒講完！」"],
+    q: "店員要拿身分證、還擋著不讓你離開，該怎麼做？",
+    opts: [["把證件給他，換取離開",0], ["證件不能給！大聲說要離開，被擋住不讓走可以報警",1], ["乖乖坐下聽完",0]],
+    lesson: "身分證不能隨便交給店家。任何人都不能限制你離開，被擋住不讓走，可以大聲求救或打 110 報警。安全比面子重要。"
+  },
+  {
+    chapter: "第 8 章　遊戲的免費 VIP", who: "🎮", title: "自動續訂",
+    scenes: ["回到家，小安在玩遊戲時跳出畫面：「免費 VIP 會員試用 7 天！只要綁定信用卡！」", "下面有一行很小的字：「試用期滿自動續訂，每月 390 元。」"],
+    q: "「免費試用」卻要綁信用卡，小安該怎麼做？",
+    opts: [["免費的！拿媽媽的卡綁一下",0], ["不要自己按，先給爸媽看；要綁信用卡的免費試用，常常會自動扣款",1], ["試用完再取消就好，不用跟大人說",0]],
+    lesson: "「免費試用」要綁信用卡，通常時間到了就會自動扣錢，而且很容易忘記取消。小字要仔細看，而且任何要付錢、綁卡的東西，都要先問爸媽。"
+  },
+  {
+    chapter: "第 9 章　如果已經簽了", who: "📄", title: "補救",
+    scenes: ["媽媽跟小安說，她有一位朋友上次在類似的店，被逼著簽了會員合約，回家後很後悔。"],
+    q: "如果已經在壓力下簽約付錢，可以怎麼做？",
+    opts: [["自認倒楣，什麼都不能做",0], ["保留合約和收據，打 1950 消費者服務專線問怎麼處理",1], ["回店裡大吵大鬧",0]],
+    lesson: "簽了也不代表完全沒辦法。合約、收據、刷卡紀錄都要留著，打 1950 消費者服務專線詢問，看看能不能解約或退費。越早處理越好。"
+  },
+  {
+    chapter: "第 10 章　「不」是完整的句子", who: "🙅", title: "勇敢說不",
+    scenes: ["媽媽最後牽著小安的手，大聲說：「我不需要，謝謝！」然後走出那家店。", "媽媽說：「說『不』的時候，不需要找理由。」"],
+    q: "被強迫推銷時，最重要的是什麼？",
+    opts: [["要想一個很好的理由才能拒絕",0], ["你可以直接說「不」，不用解釋，也可以隨時離開",1], ["不好意思拒絕時，就先答應",0]],
+    lesson: "「不」本身就是一個完整的答案，不需要理由，也不用覺得對不起。不管是推銷、網友還是任何讓你不舒服的人，你都可以說「不」，然後離開。"
+  }
+]);
+
+/* ######################## LINE 題組：直銷推銷 ######################## */
+QUIZ.add("line/mlm", [
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "好久不見",
+    msgs: [{sys:"讀大學的表姊小芸，收到很久沒聯絡的學姊訊息"}, "小芸～好久不見！好想你喔🥰", "最近好嗎？我們約出來喝咖啡好不好？我有好東西想分享給你！"],
+    q: "很久沒聯絡的學姊突然很熱情，說有「好東西要分享」，該怎麼想？",
+    opts: [["好感動，什麼都答應",0], ["可以聊天，但要留意是不是要推銷東西或拉人加入",1], ["直接封鎖她",0]],
+    lesson: "老朋友聯絡很正常，但「很久沒聯絡＋突然很熱情＋有好東西分享」，常常是推銷或直銷的開場。保持友善，也保持小心。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "炫富照片",
+    msgs: [{img:"🏖️", cap:"在海邊度假的照片"}, {img:"🚗", cap:"新車照片"}, "我現在不用上班，每個月還有 20 萬被動收入！", "一年前我也跟你一樣是窮學生喔😉"],
+    q: "學姊一直傳度假、新車照片，說自己輕鬆賺大錢，該怎麼想？",
+    opts: [["好羨慕，我也想要",0], ["照片可能是安排的；「輕鬆賺大錢」要特別小心",1], ["她這麼成功，一定是真的",0]],
+    lesson: "炫富照片是吸引你的誘餌，可能是借來或刻意擺拍的。「不用上班也能月入 20 萬」，跟投資詐騙的「穩賺不賠」一樣，聽起來太好的事要冷靜。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "只是聽聽",
+    msgs: ["週六有個分享會，你來聽聽就好，不用買東西啦！", "很多人聽完人生就改變了✨", "我幫你報名了喔！"],
+    q: "學姊說「只是聽聽」，還自己幫你報名了，該怎麼做？",
+    opts: [["她都幫我報名了，不去不好意思",0], ["可以拒絕；就算去，也先決定好「今天不買、不簽任何東西」",1], ["去了就順便加入",0]],
+    lesson: "「只是聽聽」的說明會，現場常常有很強的氣氛和壓力。不想去可以直接拒絕。如果要去，先跟自己約定：不買、不簽、不刷卡，回家想清楚。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "入會套組",
+    msgs: [{sys:"分享會結束後"}, "怎麼樣？很棒吧！", "現在加入，先買這組 3 萬元的入會套組，就能當正式夥伴了💎", "買越多，等級越高，抽成越多喔！"],
+    q: "加入要先花 3 萬元買產品，而且越買越多等級越高，該怎麼想？",
+    opts: [["投資自己很值得",0], ["要先花大錢囤貨，是直銷常見的警訊",1], ["先買最貴的，等級最高",0]],
+    lesson: "正派的工作不會要你先花一大筆錢。要你先買一堆產品、用「等級」吸引你買更多，最後產品常常賣不出去，錢也拿不回來。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "拉三個人",
+    msgs: ["其實產品不用賣啦，重點是找人加入！", "你只要找 3 個朋友加入，他們再各找 3 個，你就能抽所有人的錢🔺", "你們班上同學都可以找啊！"],
+    q: "賺錢主要靠「找人加入」而不是賣產品，這是什麼？",
+    opts: [["很聰明的賺錢方式",0], ["俗稱「老鼠會」，主要靠拉人頭賺錢是違法的",1], ["只要朋友願意就沒問題",0]],
+    lesson: "在台灣，合法的傳銷要靠賣產品給真正需要的人。如果主要靠拉人加入賺錢，就是違法的「老鼠會」。越後面加入的人，一定賠越多。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "神奇產品",
+    msgs: ["我們的酵素超神奇！", "能排毒、減肥、治過敏，聽說連癌症都有幫助！", "吃了就不用看醫生了😊"],
+    q: "產品被說成什麼病都能治、可以不用看醫生，該怎麼想？",
+    opts: [["好厲害，買給家人吃",0], ["誇大療效！食品不能治病，生病一定要看醫生",1], ["學姊推薦的應該沒錯",0]],
+    lesson: "食品和保健品不是藥。說「能治病」「不用看醫生」，一定是誇大不實，也可能違法。家人生病一定要聽醫生的。"
+  },
+  {
+    name: "財富夥伴群 (88)", sub: "群組", av: "🔺", title: "被拉進群組",
+    msgs: [{sys:"小芸被拉進一個群組"}, "歡迎新夥伴小芸🎉🎉🎉", "今天我又升級了！感謝上線！", "跟對團隊，人生翻轉！💪"],
+    q: "被拉進一個大家一直說「人生翻轉」的群組，該怎麼想？",
+    opts: [["大家都好成功，我也要努力",0], ["群組裡的熱烈氣氛是用來給你壓力的，可以直接退出",1], ["趕快在群組裡說我也要升級",0]],
+    lesson: "這種群組會一直貼成功故事，讓你覺得「大家都賺到了，只有我沒有」。你隨時可以退出群組，不用覺得不好意思。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "你不支持我？",
+    msgs: [{me:"學姊，我想了想，還是不加入了"}, "蛤？我以為我們感情很好耶😢", "你連朋友都不支持，以後也不會有出息的", "我真的看錯你了"],
+    q: "拒絕之後，學姊說「你不支持朋友、不會有出息」，該怎麼想？",
+    opts: [["好內疚，還是加入好了",0], ["這是情緒勒索；真正的朋友會尊重你的決定",1], ["跟她道歉，請她原諒",0]],
+    lesson: "用友情、內疚來逼你買東西或加入，就是情緒勒索。真正的朋友會尊重你說「不」。拒絕不需要道歉。"
+  },
+  {
+    name: "學姊 Vivian", sub: "很久沒聯絡", av: "💁‍♀️", title: "沒錢可以借",
+    msgs: ["沒錢沒關係！", "你可以申請學生信用卡分期，或是跟家裡說要買教材", "等你賺到錢，很快就還得完啦💸"],
+    q: "學姊教你辦卡分期、騙家人說要買教材，該怎麼做？",
+    opts: [["這個方法不錯",0], ["絕對不行！叫你借錢、還教你騙家人，一定有問題，要告訴家人",1], ["只借一點點就好",0]],
+    lesson: "叫你借錢、刷卡，甚至教你對家人說謊，都是非常危險的訊號。只要有人教你瞞著家人，就一定要告訴家人。"
+  },
+  {
+    name: "小芸的媽媽", sub: "家人", av: "👩", title: "怎麼分辨",
+    msgs: [{me:"媽，學姊一直找我加入一個賺錢的事業……"}, "謝謝你跟我說！我們一起來看看哪裡怪怪的"],
+    q: "哪一組最能看出是有問題的直銷或老鼠會？",
+    opts: [["公司有網站、會員很多",0], ["輕鬆賺大錢、要先花大錢、靠拉人頭、產品說得太神奇、叫你借錢瞞家人",1], ["朋友說不買也沒關係",0]],
+    lesson: "記住這些警訊，看到就停下來，跟家人商量。不確定是否合法，可以問公平交易委員會，或打 1950 消費者服務專線。"
+  }
+]);
+
+/* ######################## LINE 題組：強迫加入會員 ######################## */
+QUIZ.add("line/member", [
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "填問卷送面膜",
+    msgs: [{sys:"表姊小芸在街上填問卷，加了這個 LINE 領面膜"}, "感謝您填寫問卷🎁 面膜已送出！", "您被選為幸運會員，可以免費體驗價值 3,000 元的課程喔！"],
+    q: "填問卷送小禮物，又說你「被選為幸運會員」，該怎麼想？",
+    opts: [["好幸運，趕快去",0], ["這常常是推銷的開始，留下的個資可能被一直推銷",1], ["回覆更多資料給他們",0]],
+    lesson: "「填問卷送禮物」「被選為幸運會員」，常常是要把你帶進店裡推銷。個人資料給出去，之後可能會一直收到推銷訊息和電話。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "免費體驗",
+    msgs: ["免費體驗只到這週末喔！", "請問您週六下午 2 點方便嗎？我們幫您保留名額😊"],
+    q: "對方一直約你去「免費體驗」，可以怎麼做？",
+    opts: [["已經答應領面膜了，不去不好意思",0], ["不想去可以直接拒絕；要去的話，先想好「今天不買任何東西」",1], ["去了再說",0]],
+    lesson: "免費體驗通常是推銷的機會。你不需要因為拿了小禮物就覺得欠人情。要去的話，先決定好預算是「0 元」，或找家人陪同。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "今天簽才 5 折",
+    msgs: [{sys:"小芸體驗完，在店裡收到這則訊息"}, "小芸，剛剛顧問幫你分析了，你的皮膚狀況很需要保養喔！", "今天簽約年費會員只要 3 萬（原價 6 萬）", "明天就恢復原價囉⏰"],
+    q: "「今天簽約才有 5 折」，該怎麼做？",
+    opts: [["5 折很划算，馬上簽",0], ["不用馬上決定，限時優惠是讓你來不及想",1], ["先付訂金保留",0]],
+    lesson: "「今天才有」「明天就恢復原價」是讓你沒時間比較、沒時間問家人的方法。好的東西，回家想清楚再決定也不遲。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "一天只要 41 元",
+    msgs: [{me:"我是學生，沒那麼多錢"}, "沒關係！可以分 24 期", "一天只要 41 元，比一杯手搖還便宜喔🧋"],
+    q: "「一天只要 41 元」，這種說法有什麼問題？",
+    opts: [["真的很便宜",0], ["把 3 萬元拆成小數字，讓你忘記總共要花多少",1], ["分期就不用付全部",0]],
+    lesson: "把大金額切成「一天幾十元」，是常見的推銷話術。要看的是「總共多少錢」，再想想自己真的需要嗎、付得起嗎。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "用爸媽的卡",
+    msgs: ["學生也可以辦喔！", "你可以先用爸媽的信用卡，不用跟他們說啦，之後再慢慢還就好🤫"],
+    q: "店家叫你用爸媽的卡，還說不用跟他們說，該怎麼做？",
+    opts: [["好方法，先刷再說",0], ["絕對不行！用家人的卡、還要瞞著，一定要拒絕並告訴家人",1], ["只刷一期就好",0]],
+    lesson: "沒經過同意用家人的卡是不行的。只要有人教你「不用跟家人說」，就是最大的警訊，一定要告訴家人。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "一直傳訊息",
+    msgs: [{me:"我想回家考慮一下"}, "考慮什麼呢？名額真的快沒了！", "我等一下打給你喔📞", "小芸？怎麼不回？", "小芸～～～"],
+    q: "說要考慮之後，對方一直傳訊息、打電話，該怎麼做？",
+    opts: [["不好意思，還是答應好了",0], ["你有權利不回，也可以封鎖這個帳號",1], ["一則一則跟他解釋",0]],
+    lesson: "一直傳訊息、打電話是在給你壓力。你不需要一直解釋，說過「不需要」就夠了。也可以直接封鎖、拒接推銷電話。"
+  },
+  {
+    name: "美麗佳人 SPA", sub: "官方帳號", av: "💆", title: "不付就告你",
+    msgs: ["小芸，你已經填了資料，等於答應入會了喔", "如果不付款，我們會請律師處理😠"],
+    q: "店家說「填了資料就等於答應」「不付就請律師」，該怎麼想？",
+    opts: [["好怕，趕快付錢",0], ["填問卷不等於簽約，這是在嚇你；截圖告訴家人，可以打 1950 問",1], ["跟他道歉求他不要告",0]],
+    lesson: "填問卷不是簽約，也沒有答應任何付款。用「要告你」「請律師」嚇人，是想逼你付錢。把訊息截圖，告訴家人，不確定可以打 1950 消費者服務專線問。"
+  },
+  {
+    name: "超萌寵物 App", sub: "遊戲通知", av: "🐶", title: "免費 VIP",
+    msgs: [{sys:"小安在玩寵物遊戲時，跳出通知"}, "🎉 免費 VIP 試用 7 天！", "綁定信用卡就能立刻領取限定寵物🐾", {sys:"小字：試用期滿自動續訂，每月 390 元"}],
+    q: "「免費試用」卻要綁信用卡，小安該怎麼做？",
+    opts: [["拿媽媽的卡綁一下就好",0], ["不要自己按，先給爸媽看；這種試用常常會自動扣錢",1], ["先綁，到時候再取消",0]],
+    lesson: "要綁信用卡的「免費試用」，時間到了通常會自動扣錢，而且很容易忘記取消。小字一定要看，任何要付錢、綁卡的東西都先問爸媽。"
+  },
+  {
+    name: "銀行通知", sub: "簡訊", av: "🏦", title: "被扣錢了",
+    msgs: [{sys:"假如一個月後，媽媽收到通知"}, "【刷卡通知】超萌寵物 App 月費 390 元", {me:"媽媽，我好像不小心綁了你的卡……😢"}],
+    q: "已經被自動扣款了，該怎麼做？",
+    opts: [["不敢說，偷偷刪掉通知",0], ["誠實告訴爸媽，一起取消訂閱，並向 App 商店或發卡銀行詢問退款",1], ["再多綁幾張卡試試",0]],
+    lesson: "說出來最重要！越早告訴爸媽，就越早能取消訂閱、詢問退款。不小心犯錯沒關係，誠實說出來，大家一起處理。"
+  },
+  {
+    name: "小芸", sub: "表姊", av: "👧", title: "說不的勇氣",
+    msgs: ["小安，表姊這次學到好多！", "以後遇到推銷，我就直接說：「我不需要，謝謝！」", "不用找理由，也不用覺得不好意思💪"],
+    q: "被強迫推銷或加入會員時，最重要的是什麼？",
+    opts: [["想一個很好的理由才能拒絕",0], ["你可以直接說「不」、隨時離開，不用解釋也不用道歉",1], ["不好意思拒絕就先答應",0]],
+    lesson: "「不」就是完整的答案。限時優惠、分期話術、情緒勒索、威脅告你，都是要逼你答應。記得：不簽、不刷、不給證件，回家跟家人商量。"
+  }
+]);
+
 </script>
 <!-- ================= 題目區結束 ================= -->
 <script>
@@ -1750,7 +2204,7 @@ function bestOf(k){
 function home(){
   S.token++;
   app.innerHTML = `
-  <div class="hero"><img class="logo" src="data:image/jpeg;base64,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" alt="防詐小偵探熊"><h1>防詐小偵探</h1><p>每個關卡全部答對，就能拿到偵探徽章！</p></div>
+  <div class="hero"><img class="logo" src="data:image/jpeg;base64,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" alt="防詐小偵探熊"><h1>防詐小偵探</h1></div>
   ${MODES.map(m=>{
     const b = bestOf(m.key);
     const multi = m.key==='news'||m.key==='story';
